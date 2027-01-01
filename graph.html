@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گراف معنایی — مثلث قرآن، موضوع، حدیث</title>
+<script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#1f2933; --muted:#5c6b73;
+    --accent:#0f6e5c; --gold:#b08d3c; --border:#e2ddd2;
+    --shadow:0 6px 24px rgba(31,41,51,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);
+       font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9}
+  .page{max-width:1100px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,#0f6e5c,#14806b 60%,#1a927a);
+        color:#fff;border-radius:18px;padding:24px 26px;
+        box-shadow:var(--shadow);margin-bottom:18px}
+  .hero h1{margin:0 0 6px;font-size:1.4rem;font-weight:700}
+  .hero .sub{font-size:.9rem;opacity:.92}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;
+          background:#fff;border:1px solid var(--border);border-radius:12px;
+          padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem}
+  .legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;
+               margin-left:6px;vertical-align:middle}
+  .dot-topic{background:#6b4c9a}
+  .dot-quran{background:#2a6f97}
+  .dot-hadith{background:#0f6e5c}
+  #network{width:100%;height:640px;background:#fff;border:1px solid var(--border);
+           border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;
+        padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .card h2{color:var(--accent);font-size:1.05rem;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  thead th{background:var(--accent);color:#fff;padding:8px 10px;text-align:right}
+  tbody td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  tbody tr:nth-child(even){background:#faf8f3}
+  .pdf-btn-wrap{text-align:center;margin:22px 0 8px}
+  .pdf-btn{background:linear-gradient(135deg,#0f6e5c,#14806b);color:#fff;
+           border:none;border-radius:999px;padding:12px 34px;font-size:.95rem;
+           font-weight:600;font-family:'Vazirmatn',Tahoma,sans-serif;cursor:pointer;
+           box-shadow:0 6px 20px rgba(15,110,92,.30)}
+  .footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:10px}
+  @media print{
+    body{background:#fff;padding:0}
+    #network{height:500px}
+    .pdf-btn-wrap{display:none}
+    .hero,.card,.legend{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>گراف معنایی — مثلث قرآن، موضوع، حدیث</h1>
+    <div class="sub">نمونه اولیه شبکه معنایی سه حدیث فعلی</div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot dot-topic"></span> موضوع (گره واسط)</span>
+    <span><span class="dot dot-quran"></span> آیه قرآنی</span>
+    <span><span class="dot dot-hadith"></span> حدیث</span>
+    <span style="margin-right:auto;color:var(--muted);font-size:.8rem">
+      برای جابجایی گره‌ها بکشید • برای بزرگنمایی اسکرول کنید
+    </span>
+  </div>
+
+  <div id="network"></div>
+
+  <!-- جدول ۱: سه‌قطبی -->
+  <div class="card">
+    <h2>جدول ۱ — سه‌قطبی: قرآن ← موضوع ← حدیث</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>موضوع (گره واسط)</th>
+          <th>آیات مرتبط</th>
+          <th>احادیث مرتبط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>خودپسندی / عُجب</td><td>فاطر ۸؛ کهف ۱۰۴؛ توبه ۲۵؛ نجم ۳۲؛ نساء ۴۹</td><td>حدیث ۱</td></tr>
+        <tr><td>منّت خداوند</td><td>حجرات ۱۷؛ آل‌عمران ۱۶۴</td><td>حدیث ۲</td></tr>
+        <tr><td>ولایت اهل بیت</td><td>نساء ۵۹؛ مائده ۵۵؛ شوری ۲۳؛ احزاب ۳۳</td><td>حدیث ۲</td></tr>
+        <tr><td>نعمت خدا</td><td>ابراهیم ۲۸؛ ابراهیم ۷؛ مائده ۳؛ تکاثر ۸؛ نحل ۱۸</td><td>حدیث ۲</td></tr>
+        <tr><td>رضای مردم / خشنودی مخلوق</td><td>آل‌عمران ۲۸؛ مائده ۵۱؛ توبه ۲۴</td><td>حدیث ۳</td></tr>
+        <tr><td>خشم خدا / سخط الهی</td><td>آل‌عمران ۲۸؛ محمد ۲۸؛ توبه ۲۴</td><td>حدیث ۳</td></tr>
+        <tr><td>معامله / مبادله</td><td>بقره ۲۰۷؛ توبه ۲۴؛ محمد ۲۸</td><td>حدیث ۳</td></tr>
+        <tr><td>رستگاری / فلاح</td><td>محمد ۲۸؛ کهف ۱۰۴</td><td>حدیث ۳</td></tr>
+        <tr><td>هواهای نفسانی بی‌علم</td><td>انعام ۱۱۹</td><td>حدیث ۱؛ حدیث ۳</td></tr>
+        <tr><td>تباهی اعمال</td><td>محمد ۲۸؛ کهف ۱۰۴</td><td>حدیث ۱؛ حدیث ۳</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- جدول ۲: ارتباطات بین‌قرآنی -->
+  <div class="card">
+    <h2>جدول ۲ — ارتباطات بین‌قرآنی (قرآن ↔ قرآن از طریق موضوع)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>موضوع مشترک</th>
+          <th>آیه ۱</th>
+          <th>آیه ۲</th>
+          <th>نوع ارتباط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>نعمت</td>
+          <td>ابراهیم ۲۸ (کفران نعمت)</td>
+          <td>ابراهیم ۷ (شکرگزاری)</td>
+          <td>تقابل (منفی ↔ مثبت)</td>
+        </tr>
+        <tr>
+          <td>نعمت</td>
+          <td>ابراهیم ۲۸</td>
+          <td>مائده ۳ (اتمام نعمت)</td>
+          <td>تعریف ایجابی ↔ هشدار معکوس</td>
+        </tr>
+        <tr>
+          <td>نعمت</td>
+          <td>ابراهیم ۲۸</td>
+          <td>تکاثر ۸ (نعیم)</td>
+          <td>هشدار ↔ مسئولیت</td>
+        </tr>
+        <tr>
+          <td>نعمت</td>
+          <td>ابراهیم ۲۸</td>
+          <td>نحل ۱۸ (نعمت‌های بی‌شمار)</td>
+          <td>هشدار ↔ گستره</td>
+        </tr>
+        <tr>
+          <td>ولایت</td>
+          <td>نساء ۵۹ (اولی الامر)</td>
+          <td>مائده ۵۵ (ولی)</td>
+          <td>تکلیف ↔ مبنای وجودی</td>
+        </tr>
+        <tr>
+          <td>ولایت</td>
+          <td>مائده ۵۵</td>
+          <td>شوری ۲۳ (مودت ذی القربی)</td>
+          <td>مبنای وجودی ↔ اجر رسالت</td>
+        </tr>
+        <tr>
+          <td>ولایت</td>
+          <td>مائده ۵۵</td>
+          <td>احزاب ۳۳ (طهارت اهل بیت)</td>
+          <td>مبنای وجودی ↔ مبنای عصمت</td>
+        </tr>
+        <tr>
+          <td>خودپسندی</td>
+          <td>فاطر ۸ (کردار زشت آراسته)</td>
+          <td>کهف ۱۰۴ (گمان به نیکوکاری)</td>
+          <td>توصیف وضعیت ↔ پیامد</td>
+        </tr>
+        <tr>
+          <td>خودپسندی</td>
+          <td>فاطر ۸</td>
+          <td>توبه ۲۵ (خودپسندی در حنین)</td>
+          <td>توصیف ↔ نمونه تاریخی</td>
+        </tr>
+        <tr>
+          <td>خودپسندی</td>
+          <td>فاطر ۸</td>
+          <td>نجم ۳۲ (نهی از تزکیه نفس)</td>
+          <td>توصیف ↔ نهی</td>
+        </tr>
+        <tr>
+          <td>خشم خدا</td>
+          <td>آل‌عمران ۲۸ (هشدار از خشم)</td>
+          <td>محمد ۲۸ (پیروی از خشم‌آورهای خدا)</td>
+          <td>هشدار ↔ مکانیسم</td>
+        </tr>
+        <tr>
+          <td>خشم خدا</td>
+          <td>آل‌عمران ۲۸</td>
+          <td>توبه ۲۴ (محبوب‌تر بودن تعلقات)</td>
+          <td>هشدار ↔ مصداق</td>
+        </tr>
+        <tr>
+          <td>تباهی اعمال</td>
+          <td>محمد ۲۸</td>
+          <td>کهف ۱۰۴</td>
+          <td>مکانیسم ↔ وضعیت روانی</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- جدول ۳: ارتباطات بین‌حدیثی -->
+  <div class="card">
+    <h2>جدول ۳ — ارتباطات بین‌حدیثی (حدیث ↔ حدیث از طریق موضوع)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>موضوع مشترک</th>
+          <th>حدیث ۱</th>
+          <th>حدیث ۲</th>
+          <th>حدیث ۳</th>
+          <th>نوع ارتباط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>هواهای نفسانی</td>
+          <td>حدیث ۱ (خودپسندی)</td>
+          <td>—</td>
+          <td>حدیث ۳ (رضای مردم)</td>
+          <td>ریشه مشترک: هواهای نفسانی بی‌علم (انعام ۱۱۹)</td>
+        </tr>
+        <tr>
+          <td>تباهی اعمال</td>
+          <td>حدیث ۱ (آسیب عقل)</td>
+          <td>—</td>
+          <td>حدیث ۳ (رستگار نشدن)</td>
+          <td>پیامد مشترک: تباهی (محمد ۲۸؛ کهف ۱۰۴)</td>
+        </tr>
+        <tr>
+          <td>خودمحوری</td>
+          <td>حدیث ۱ (خودپسندی)</td>
+          <td>—</td>
+          <td>حدیث ۳ (رضای مردم)</td>
+          <td>هر دو: مقدم داشتن «خود/مردم» بر «خدا»</td>
+        </tr>
+        <tr>
+          <td>معامله</td>
+          <td>حدیث ۱ (خودپسندی = معامله عقل)</td>
+          <td>حدیث ۲ (منّت = معامله نعمت)</td>
+          <td>حدیث ۳ (رضای مردم = معامله خشم)</td>
+          <td>هر سه: ساختار «مبادله» دارند</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pdf-btn-wrap">
+    <button class="pdf-btn" onclick="window.print()">دانلود PDF</button>
+  </div>
+
+  <div class="footer">گراف معنایی • نمونه اولیه • آماده پرینت / PDF</div>
+
+</div>
+
+<script>
+  const nodes = new vis.DataSet([
+    {id:'t1', label:'خودپسندی', group:'topic'},
+    {id:'t2', label:'منّت خداوند', group:'topic'},
+    {id:'t3', label:'ولایت اهل بیت', group:'topic'},
+    {id:'t4', label:'نعمت خدا', group:'topic'},
+    {id:'t5', label:'رضای مردم', group:'topic'},
+    {id:'t6', label:'خشم خدا', group:'topic'},
+    {id:'t7', label:'معامله', group:'topic'},
+    {id:'t8', label:'رستگاری', group:'topic'},
+    {id:'t9', label:'هواهای نفسانی', group:'topic'},
+    {id:'t10', label:'تباهی اعمال', group:'topic'},
+
+    {id:'q1', label:'فاطر ۸', group:'quran'},
+    {id:'q2', label:'کهف ۱۰۴', group:'quran'},
+    {id:'q3', label:'توبه ۲۵', group:'quran'},
+    {id:'q4', label:'نجم ۳۲', group:'quran'},
+    {id:'q5', label:'نساء ۴۹', group:'quran'},
+    {id:'q6', label:'حجرات ۱۷', group:'quran'},
+    {id:'q7', label:'آل‌عمران ۱۶۴', group:'quran'},
+    {id:'q8', label:'نساء ۵۹', group:'quran'},
+    {id:'q9', label:'مائده ۵۵', group:'quran'},
+    {id:'q10', label:'شوری ۲۳', group:'quran'},
+    {id:'q11', label:'احزاب ۳۳', group:'quran'},
+    {id:'q12', label:'ابراهیم ۲۸', group:'quran'},
+    {id:'q13', label:'ابراهیم ۷', group:'quran'},
+    {id:'q14', label:'مائده ۳', group:'quran'},
+    {id:'q15', label:'تکاثر ۸', group:'quran'},
+    {id:'q16', label:'نحل ۱۸', group:'quran'},
+    {id:'q17', label:'آل‌عمران ۲۸', group:'quran'},
+    {id:'q18', label:'مائده ۵۱', group:'quran'},
+    {id:'q19', label:'توبه ۲۴', group:'quran'},
+    {id:'q20', label:'محمد ۲۸', group:'quran'},
+    {id:'q21', label:'بقره ۲۰۷', group:'quran'},
+    {id:'q22', label:'انعام ۱۱۹', group:'quran'},
+
+    {id:'h1', label:'حدیث ۱ (امام علی)', group:'hadith'},
+    {id:'h2', label:'حدیث ۲ (پیامبر)', group:'hadith'},
+    {id:'h3', label:'حدیث ۳ (امام حسین)', group:'hadith'}
+  ]);
+
+  const edges = new vis.DataSet([
+    {from:'t1', to:'q1'}, {from:'t1', to:'q2'}, {from:'t1', to:'q3'},
+    {from:'t1', to:'q4'}, {from:'t1', to:'q5'},
+    {from:'t2', to:'q6'}, {from:'t2', to:'q7'},
+    {from:'t3', to:'q8'}, {from:'t3', to:'q9'}, {from:'t3', to:'q10'}, {from:'t3', to:'q11'},
+    {from:'t4', to:'q12'}, {from:'t4', to:'q13'}, {from:'t4', to:'q14'},
+    {from:'t4', to:'q15'}, {from:'t4', to:'q16'},
+    {from:'t5', to:'q17'}, {from:'t5', to:'q18'}, {from:'t5', to:'q19'},
+    {from:'t6', to:'q17'}, {from:'t6', to:'q20'}, {from:'t6', to:'q19'},
+    {from:'t7', to:'q21'}, {from:'t7', to:'q19'}, {from:'t7', to:'q20'},
+    {from:'t8', to:'q20'}, {from:'t8', to:'q2'},
+    {from:'t9', to:'q22'},
+    {from:'t10', to:'q20'}, {from:'t10', to:'q2'},
+
+    {from:'t1', to:'h1'},
+    {from:'t2', to:'h2'}, {from:'t3', to:'h2'}, {from:'t4', to:'h2'},
+    {from:'t5', to:'h3'}, {from:'t6', to:'h3'}, {from:'t7', to:'h3'}, {from:'t8', to:'h3'},
+    {from:'t9', to:'h1'}, {from:'t9', to:'h3'},
+    {from:'t10', to:'h1'}, {from:'t10', to:'h3'}
+  ]);
+
+  const container = document.getElementById('network');
+  const data = { nodes, edges };
+  const options = {
+    nodes: {
+      shape: 'dot',
+      size: 18,
+      font: { size: 13, face: 'Vazirmatn' },
+      borderWidth: 2
+    },
+    edges: {
+      color: { color: '#c9d3d8', highlight: '#0f6e5c' },
+      width: 1.5,
+      smooth: { type: 'continuous' }
+    },
+    groups: {
+      topic: {
+        color: { background: '#6b4c9a', border: '#4a3270' },
+        font: { color: '#fff' }
+      },
+      quran: {
+        color: { background: '#2a6f97', border: '#1d4f6b' },
+        font: { color: '#fff' }
+      },
+      hadith: {
+        color: { background: '#0f6e5c', border: '#0a4d40' },
+        font: { color: '#fff' }
+      }
+    },
+    physics: {
+      enabled: true,
+      stabilization: { iterations: 200 },
+      barnesHut: { gravitationalConstant: -8000, springLength: 180 }
+    },
+    interaction: { hover: true, tooltipDelay: 200 }
+  };
+
+  new vis.Network(container, data, options);
+</script>
+</body>
+</html>
