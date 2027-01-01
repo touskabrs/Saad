@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لَا أَفْلَحَ قَوْمٌ اشْتَرَوْا مَرْضَاةَ الْمَخْلُوقِ بِسَخَطِ الْخَالِقِ — امام حسین (ع) | فقه الحدیث</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
+
+  :root{
+    --bg: #f4f1ea;
+    --ink: #1f2933;
+    --muted: #5c6b73;
+    --accent: #0f6e5c;
+    --gold: #b08d3c;
+    --border: #e2ddd2;
+    --shadow: 0 6px 24px rgba(31,41,51,.08);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    padding:32px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    line-height: 1.9;
+  }
+
+  .page{ max-width: 860px; margin: 0 auto; }
+
+  .hero{
+    background: linear-gradient(135deg, #0f6e5c 0%, #14806b 60%, #1a927a 100%);
+    color:#fff;
+    border-radius: 18px;
+    padding: 28px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .hero .kicker{
+    font-size: .82rem;
+    letter-spacing: .08em;
+    opacity:.85;
+    margin-bottom: 6px;
+  }
+  .hero h1{
+    margin:0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.9;
+  }
+  .hero .sub{
+    font-size: .95rem;
+    opacity:.92;
+  }
+
+  .card{
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    border: 1px solid rgba(0,0,0,.05);
+  }
+
+  .card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  .card h2 .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:28px; height:28px;
+    border-radius: 50%;
+    font-size: .85rem;
+    font-weight:700;
+    background: rgba(255,255,255,.7);
+  }
+
+  /* تم‌های رنگی هر کارت */
+  .card-1{ background: #e6f2ef; border-right: 5px solid #0f6e5c; }
+  .card-1 h2{ color: #0f6e5c; }
+  .card-1 h2 .num{ color: #0f6e5c; }
+
+  .card-2{ background: #e8f1f8; border-right: 5px solid #2a6f97; }
+  .card-2 h2{ color: #2a6f97; }
+  .card-2 h2 .num{ color: #2a6f97; }
+
+  .card-3{ background: #f0eaf7; border-right: 5px solid #6b4c9a; }
+  .card-3 h2{ color: #6b4c9a; }
+  .card-3 h2 .num{ color: #6b4c9a; }
+
+  .card-4{ background: #fdf0e3; border-right: 5px solid #c46a1a; }
+  .card-4 h2{ color: #c46a1a; }
+  .card-4 h2 .num{ color: #c46a1a; }
+
+  .card-5{ background: #edf5ec; border-right: 5px solid #3d8b4a; }
+  .card-5 h2{ color: #3d8b4a; }
+  .card-5 h2 .num{ color: #3d8b4a; }
+
+  .card-6{ background: #fdf8ec; border-right: 5px solid #b08d3c; }
+  .card-6 h2{ color: #b08d3c; }
+  .card-6 h2 .num{ color: #b08d3c; }
+
+  .card-7{ background: #f0f2f5; border-right: 5px solid #5c6b73; }
+  .card-7 h2{ color: #5c6b73; }
+  .card-7 h2 .num{ color: #5c6b73; }
+
+  .hadith-box{
+    background: rgba(255,255,255,.65);
+    border-right: 4px solid #0f6e5c;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .hadith-box .ar{
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #14241f;
+  }
+  .hadith-box .fa{
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .hadith-box .src{
+    display:inline-block;
+    margin-top: 8px;
+    font-size: .8rem;
+    color: #0f6e5c;
+    background:#fff;
+    border:1px solid #0f6e5c;
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+
+  .ayah{
+    border:1px solid rgba(0,0,0,.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,.75);
+  }
+  .ayah:last-child{ margin-bottom:0; }
+  .ayah .label{
+    font-size:.78rem;
+    font-weight:700;
+    color: #b08d3c;
+    margin-bottom:6px;
+  }
+  .ayah .ar{
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #14241f;
+  }
+  .ayah .fa{
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  .ayah .ref{
+    margin-top:8px;
+    font-size:.8rem;
+    color: #2a6f97;
+  }
+
+  .prose p{ margin: 0 0 10px; }
+  .prose p:last-child{ margin-bottom:0; }
+  .prose strong{ color: inherit; font-weight: 700; }
+
+  table{
+    width:100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    background: rgba(255,255,255,.75);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  thead th{
+    background: #3d8b4a;
+    color:#fff;
+    padding: 10px 12px;
+    text-align: right;
+    font-weight:600;
+  }
+  thead th:first-child{ border-radius: 10px 0 0 0; }
+  thead th:last-child{ border-radius: 0 10px 0 0; }
+  tbody td{
+    padding: 10px 12px;
+    border-bottom: 1px solid #d8e5d6;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even){ background: rgba(61,139,74,.06); }
+  tbody tr:last-child td{ border-bottom:none; }
+
+  .refs ul{ margin: 0; padding-right: 18px; }
+  .refs li{ margin-bottom: 6px; font-size:.88rem; color: #44505a; }
+  .refs a{ color: #2a6f97; text-decoration: none; }
+  .refs a:hover{ text-decoration: underline; }
+
+  .note{
+    margin-top: 14px;
+    font-size: .82rem;
+    color: var(--muted);
+    border-top: 1px dashed rgba(0,0,0,.15);
+    padding-top: 10px;
+  }
+
+  .pdf-btn-wrap{
+    text-align: center;
+    margin: 26px 0 8px;
+  }
+  .pdf-btn{
+    display: inline-block;
+    background: linear-gradient(135deg, #0f6e5c, #14806b);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 38px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15,110,92,.30);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .pdf-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(15,110,92,.38);
+  }
+
+  .footer{
+    text-align:center;
+    font-size:.78rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .card, .hero{ box-shadow:none; }
+    .card{ break-inside: avoid; }
+    .hero, .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7{
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    table{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf-btn-wrap{ display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="kicker">فقه الحدیث • عرضه حدیث بر قرآن</div>
+    <h1>لَا أَفْلَحَ قَوْمٌ اشْتَرَوْا مَرْضَاةَ الْمَخْلُوقِ بِسَخَطِ الْخَالِقِ</h1>
+    <div class="sub">امام حسین علیه‌السلام — عوالم: ج ۱۷، ص ۲۳۴</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="card card-1">
+    <h2><span class="num">۱</span> حدیث</h2>
+    <div class="hadith-box">
+      <div class="ar">لَا أَفْلَحَ قَوْمٌ اشْتَرَوْا مَرْضَاةَ الْمَخْلُوقِ بِسَخَطِ الْخَالِقِ</div>
+      <div class="fa">ملّتى كه خشنودى مردم را با خشم خدا معامله كند هرگز رستگار نخواهد شد.</div>
+      <span class="src">عوالم: ج ۱۷، ص ۲۳۴</span>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card card-2">
+    <h2><span class="num">۲</span> آیات مرتبط</h2>
+
+    <div class="ayah">
+      <div class="label">آیه اصلی اول</div>
+      <div class="ar">لَّا يَتَّخِذِ الْمُؤْمِنُونَ الْكَافِرِينَ أَوْلِيَاءَ مِن دُونِ الْمُؤْمِنِينَ ۖ وَمَن يَفْعَلْ ذَٰلِكَ فَلَيْسَ مِنَ اللَّهِ فِي شَيْءٍ إِلَّا أَن تَتَّقُوا مِنْهُمْ تُقَاةً ۗ وَيُحَذِّرُكُمُ اللَّهُ نَفْسَهُ</div>
+      <div class="fa">مؤمنان نباید کافران را به جای مؤمنان دوست بگیرند؛ و هر که چنین کند در هیچ چیز از خدا نیست، مگر آنکه از آنان تقیه کنید. و خدا شما را از خشم خود می‌ترساند.</div>
+      <div class="ref">سوره آل‌عمران، آیه ۲۸</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه اصلی دوم</div>
+      <div class="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّخِذُوا الْيَهُودَ وَالنَّصَارَىٰ أَوْلِيَاءَ ۘ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ ۚ وَمَن يَتَوَلَّهُم مِّنكُمْ فَإِنَّهُ مِنْهُمْ</div>
+      <div class="fa">ای کسانی که ایمان آورده‌اید! یهود و نصارا را دوست و سرپرست خود نگیرید؛ برخی از آنان دوست برخی دیگرند. و هر که از شما آنان را دوست بگیرد، او از آنان است.</div>
+      <div class="ref">سوره مائده، آیه ۵۱</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه اصلی سوم</div>
+      <div class="ar">قُلْ إِن كَانَ آبَاؤُكُمْ وَأَبْنَاؤُكُمْ وَإِخْوَانُكُمْ وَأَزْوَاجُكُمْ وَعَشِيرَتُكُمْ وَأَمْوَالٌ اقْتَرَفْتُمُوهَا وَتِجَارَةٌ تَخْشَوْنَ كَسَادَهَا وَمَسَاكِنُ تَرْضَوْنَهَا أَحَبَّ إِلَيْكُم مِّنَ اللَّهِ وَرَسُولِهِ وَجِهَادٍ فِي سَبِيلِهِ فَتَرَبَّصُوا حَتَّىٰ يَأْتِيَ اللَّهُ بِأَمْرِهِ</div>
+      <div class="fa">بگو: اگر پدران و پسران و برادران و همسران و خویشاوندان شما و اموالی که گرد آورده‌اید و تجارتی که از کساد آن بیم دارید و مسکن‌هایی که از آن خشنودید، نزد شما از خدا و رسول او و جهاد در راه او محبوب‌تر است، پس منتظر باشید تا خدا فرمان خود را بیاورد.</div>
+      <div class="ref">سوره توبه، آیه ۲۴</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه اصلی چهارم</div>
+      <div class="ar">ذَٰلِكَ بِأَنَّهُمُ اتَّبَعُوا مَا أَسْخَطَ اللَّهَ وَكَرِهُوا رِضْوَانَهُ فَأَحْبَطَ أَعْمَالَهُمْ</div>
+      <div class="fa">این به سبب آن است که آنان از آنچه خدا را به خشم آورده پیروی کردند و خشنودی او را ناخوش داشتند، پس اعمالشان را تباه کرد.</div>
+      <div class="ref">سوره محمد، آیه ۲۸</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه تکمیلی اول</div>
+      <div class="ar">وَمِنَ النَّاسِ مَن يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ ۗ وَاللَّهُ رَءُوفٌ بِالْعِبَادِ</div>
+      <div class="fa">و از میان مردم کسی است که خود را به خاطر طلب خشنودی خدا می‌فروشد؛ و خدا به بندگان مهربان است.</div>
+      <div class="ref">سوره بقره، آیه ۲۰۷</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه تکمیلی دوم</div>
+      <div class="ar">وَإِنَّ كَثِيرًا لَّيُضِلُّونَ بِأَهْوَائِهِم بِغَيْرِ عِلْمٍ</div>
+      <div class="fa">و بسیاری از مردم با هواهای خود بی‌آنکه دانشی داشته باشند، گمراه می‌کنند.</div>
+      <div class="ref">سوره انعام، آیه ۱۱۹</div>
+    </div>
+
+    <div class="ayah">
+      <div class="label">آیه تکمیلی سوم</div>
+      <div class="ar">الَّذِينَ ضَلَّ سَعْيُهُمْ فِي الْحَيَاةِ الدُّنْيَا وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا</div>
+      <div class="fa">کسانی که تلاششان در زندگی دنیا تباه شده، در حالی که گمان می‌برند کار نیکو انجام می‌دهند.</div>
+      <div class="ref">سوره کهف، آیه ۱۰۴</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card card-3 prose">
+    <h2><span class="num">۳</span> خلاصه موضوع</h2>
+    <p>حدیث امام حسین (ع) <span style="color:#b08d3c">[عوالم: ج ۱۷، ص ۲۳۴]</span> یک <strong>ساختار «مبادله»</strong> را توصیف می‌کند: «رضای مردم» (مَرْضَاةُ الْمَخْلُوقِ) در برابر «خشم خدا» (سَخَطُ الْخَالِقِ). کسی که این معامله را انجام دهد، «رستگار نخواهد شد».</p>
+    <p>قرآن کریم این ساختار را در چهار لایه اصلی نشان می‌دهد: <strong>آل‌عمران ۲۸</strong> مستقیماً «به بهای خشم خدا» را در بر دارد؛ <strong>مائده ۵۱</strong> نتیجه «از آنان شدن» را نشان می‌دهد؛ <strong>توبه ۲۴</strong> «محبت‌های دنیوی» بر «محبت خدا» چیره می‌شوند ← «منتظر فرمان خدا باش»؛ <strong>محمد ۲۸</strong> مکانیسم علّی — «تبعیت از خشم‌آورهای خدا» + «بیزاری از رضای او» ← «باطل شدن اعمال». <strong>بقره ۲۰۷</strong> نقطه مقابل مثبت را نشان می‌دهد: «فروختن خود برای رضای خدا». <strong>انعام ۱۱۹</strong> ریشه‌شناسی و <strong>کهف ۱۰۴</strong> وضعیت روانی را تکمیل می‌کنند.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="card card-4 prose">
+    <h2><span class="num">۴</span> تفصیل و تبیین دلایل ارتباط</h2>
+    <p><strong>آل‌عمران ۲۸:</strong> این آیه مستقیماً ساختار «به بهای خشم خدا» را در بر دارد. «دوست گرفتن کافران به جای مؤمنان» دقیقاً مصداق «رضای مردم» است — یعنی انسان برای جلب رضایت مردم، از مسیر خدا خارج می‌شود. هشدار «خدا شما را از خشم خود می‌ترساند» (يُحَذِّرُكُمُ اللَّهُ نَفْسَهُ) دقیقاً به «خشم خدا» (سَخَطُ الْخَالِقِ) در حدیث اشاره دارد. تفسیر نور می‌گوید: «هر کس به سراغ کافران برود، خداوند او را به حال خود رها و از امدادهای غیبی خود محروم می‌سازد».</p>
+    <p><strong>مائده ۵۱:</strong> این آیه نتیجه «معامله» را به روشنی بیان می‌کند: «هر که از شما آنان را دوست بگیرد، او از آنان است» (فَإِنَّهُ مِنْهُمْ). کسی که «رضای مردم» را از «رضای خدا» می‌خرد، هویت خود را از دست می‌دهد و «از آنان» می‌شود. این آیه مکمل آل‌عمران ۲۸ است.</p>
+    <p><strong>توبه ۲۴:</strong> این آیه فهرستی از هشت تعلق دنیوی را ذکر می‌کند و می‌گوید اگر این‌ها «محبوب‌تر از خدا و رسول» باشند، عاقبت «منتظر فرمان خدا بودن» است. تفسیر نور می‌گوید: «حفظ دین بر حفظ روابط خانوادگی، عاطفی و اقتصادی مقدم است».</p>
+    <p><strong>محمد ۲۸:</strong> این آیه مکانیسم علّی «رستگار نشدن» را توضیح می‌دهد: «تبعیت از آنچه خدا را به خشم می‌آورد» + «بیزاری از رضای او» ← «باطل شدن اعمال». تفسیر نور می‌گوید: «عذاب از ناحیه صورت، تجسم روی آوردن به خشم الهی است؛ و عذاب از ناحیه پشت، تجسم پشت کردن و ناپسند شمردن رضای الهی است».</p>
+    <p><strong>بقره ۲۰۷:</strong> این آیه نقطه مقابل حدیث است. «کسی که خود را برای رضای خدا می‌فروشد» — این «معامله» صحیح است. در حدیث، «معامله» نادرست است: خریدن رضای مردم، پرداخت خشم خدا. بر اساس روایات شیعه، این آیه در شأن حضرت علی (ع) در «لیلة المبیت» نازل شده است.</p>
+    <p><strong>انعام ۱۱۹:</strong> این آیه ریشه‌شناسی «رضای مردم» را تکمیل می‌کند: «بسیاری با هواهای خود بی‌علم گمراه می‌کنند».</p>
+    <p><strong>کهف ۱۰۴:</strong> این آیه وضعیت روانی کسی را نشان می‌دهد که «گمان می‌برد کار نیکو انجام می‌دهد» اما تلاشش تباه است.</p>
+    <div class="note">یادداشت روش‌شناختی: تطبیق این آیات بر حدیث، از نوع «استنتاج و بسط معنایی» است نه «نقل کلمه‌به‌کلمه».</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card card-5">
+    <h2><span class="num">۵</span> جدول تطبیق</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>محور / لایه ارتباطی</th>
+          <th>سوره و شماره آیه</th>
+          <th>مفهوم و توصیف مطلب</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ساختار «به بهای خشم خدا»</td>
+          <td>آل‌عمران ۲۸</td>
+          <td>دوست گرفتن کافران = رضای مردم بر رضای خدا؛ هشدار از خشم خدا</td>
+        </tr>
+        <tr>
+          <td>نتیجه: «از آنان شدن»</td>
+          <td>مائده ۵۱</td>
+          <td>دوست گرفتن یهود و نصارا ← «او از آنان است»</td>
+        </tr>
+        <tr>
+          <td>محبت‌های دنیوی بر محبت خدا چیره می‌شود</td>
+          <td>توبه ۲۴</td>
+          <td>هشت تعلق دنیوی اگر محبوب‌تر از خدا باشند ← «منتظر فرمان خدا باش»</td>
+        </tr>
+        <tr>
+          <td>مکانیسم علّی: خشم خدا + بیزاری از رضای او</td>
+          <td>محمد ۲۸</td>
+          <td>تبعیت از خشم‌آورهای خدا + بیزاری از رضای او ← باطل شدن اعمال</td>
+        </tr>
+        <tr>
+          <td>نقطه مقابل مثبت: فروختن خود برای رضای خدا</td>
+          <td>بقره ۲۰۷</td>
+          <td>«يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ» — معامله صحیح</td>
+        </tr>
+        <tr>
+          <td>ریشه‌شناسی: هواهای نفسانی بی‌علم</td>
+          <td>انعام ۱۱۹</td>
+          <td>«رضای مردم» غالباً بر هواهای نفسانی مبتنی است</td>
+        </tr>
+        <tr>
+          <td>گمان به نیکوکاری در حال تباهی</td>
+          <td>کهف ۱۰۴</td>
+          <td>«گمان می‌برد نیکوکاری می‌کند» در حالی که تلاشش تباه است</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6 -->
+  <div class="card card-6 prose">
+    <h2><span class="num">۶</span> جمع‌بندی</h2>
+    <p>حدیث امام حسین (ع) «لَا أَفْلَحَ قَوْمٌ اشْتَرَوْا مَرْضَاةَ الْمَخْلُوقِ بِسَخَطِ الْخَالِقِ» <span style="color:#b08d3c">[عوالم: ج ۱۷، ص ۲۳۴]</span> بیانگر یک <strong>معامله نابرابر</strong> است: خریدن «رضای مردم» به بهای «خشم خدا». قرآن کریم این ساختار را در چهار لایه اصلی نشان می‌دهد:</p>
+    <p><strong>آل‌عمران ۲۸</strong>: مستقیماً «به بهای خشم خدا». <strong>مائده ۵۱</strong>: نتیجه «از آنان شدن». <strong>توبه ۲۴</strong>: «محبت‌های دنیوی» بر «محبت خدا» چیره می‌شوند ← «منتظر فرمان خدا باش». <strong>محمد ۲۸</strong>: مکانیسم علّی — «تبعیت از خشم‌آورهای خدا» + «بیزاری از رضای او» ← «باطل شدن اعمال». <strong>بقره ۲۰۷</strong> نقطه مقابل مثبت را نشان می‌دهد. <strong>انعام ۱۱۹</strong> ریشه‌شناسی و <strong>کهف ۱۰۴</strong> وضعیت روانی را تکمیل می‌کنند. این تطبیق از نوع «استنتاج و بسط معنایی» است و در چارچوب «عرضه حدیث بر قرآن» در فقه الحدیث، صحت صدور و درستی فهم حدیث را تأیید می‌کند.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="card card-7 refs">
+    <h2><span class="num">۷</span> مراجع</h2>
+    <ul>
+      <li><strong>حدیث:</strong> عوالم: ج ۱۷، ص ۲۳۴ — <a href="https://lib.eshia.ir/11005/17/234" target="_blank">مشاهده در کتابخانه شیعه</a>؛ بحار الأنوار: ج ۴۴، ص ۳۸۳ — <a href="https://lib.eshia.ir/11008/44/383" target="_blank">مشاهده در کتابخانه شیعه</a></li>
+      <li><strong>آیات:</strong> آل‌عمران (۳) ۲۸ — <a href="https://quran.com/3/28" target="_blank">مشاهده</a>؛ مائده (۵) ۵۱ — <a href="https://quran.com/5/51" target="_blank">مشاهده</a>؛ توبه (۹) ۲۴ — <a href="https://quran.com/9/24" target="_blank">مشاهده</a>؛ محمد (۴۷) ۲۸ — <a href="https://quran.com/47/28" target="_blank">مشاهده</a>؛ بقره (۲) ۲۰۷ — <a href="https://quran.com/2/207" target="_blank">مشاهده</a>؛ انعام (۶) ۱۱۹ — <a href="https://quran.com/6/119" target="_blank">مشاهده</a>؛ کهف (۱۸) ۱۰۴ — <a href="https://quran.com/18/104" target="_blank">مشاهده</a></li>
+      <li><strong>تفاسیر:</strong> تفسیر المیزان — <a href="https://lib.eshia.ir/11016" target="_blank">مشاهده</a>؛ تفسیر نور (محسن قرائتی) — <a href="https://lib.eshia.ir/11022" target="_blank">مشاهده</a>؛ تفسیر البرهان — <a href="https://lib.eshia.ir/11009" target="_blank">مشاهده</a>؛ تفسیر نورالثقلین — <a href="https://lib.eshia.ir/11010" target="_blank">مشاهده</a></li>
+    </ul>
+  </div>
+
+  <div class="pdf-btn-wrap">
+    <button class="pdf-btn" onclick="window.print()">دانلود PDF</button>
+  </div>
+
+  <div class="footer">قالب دوم • فقه الحدیث • آماده پرینت / PDF</div>
+
+</div>
+</body>
+</html>
