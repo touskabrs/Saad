@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <title>گراف معنایی — مثلث قرآن، موضوع، حدیث</title>
-<script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
   :root{
@@ -28,8 +27,10 @@
   .dot-topic{background:#6b4c9a}
   .dot-quran{background:#2a6f97}
   .dot-hadith{background:#0f6e5c}
-  #network{width:100%;height:640px;background:#fff;border:1px solid var(--border);
-           border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px}
+  .graph-wrap{background:#fff;border:1px solid var(--border);
+              border-radius:16px;box-shadow:var(--shadow);
+              padding:12px;margin-bottom:18px;overflow-x:auto}
+  svg{display:block;max-width:100%;height:auto}
   .card{background:#fff;border:1px solid var(--border);border-radius:16px;
         padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
   .card h2{color:var(--accent);font-size:1.05rem;margin:0 0 12px}
@@ -45,9 +46,8 @@
   .footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:10px}
   @media print{
     body{background:#fff;padding:0}
-    #network{height:500px}
     .pdf-btn-wrap{display:none}
-    .hero,.card,.legend{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hero,.card,.legend,.graph-wrap{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -64,11 +64,151 @@
     <span><span class="dot dot-quran"></span> آیه قرآنی</span>
     <span><span class="dot dot-hadith"></span> حدیث</span>
     <span style="margin-right:auto;color:var(--muted);font-size:.8rem">
-      برای جابجایی گره‌ها بکشید • برای بزرگنمایی اسکرول کنید
+      نمودار کاملاً آفلاین • برچسب‌ها همیشه نمایش داده می‌شوند
     </span>
   </div>
 
-  <div id="network"></div>
+  <!-- ===== نمودار SVG دستی ===== -->
+  <div class="graph-wrap">
+    <svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+      <!-- پس‌زمینه -->
+      <rect x="0" y="0" width="1000" height="700" fill="#fcfbf8"/>
+
+      <!-- ===== لایه ۱: موضوعات (بالا، بنفش) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" fill="#fff" text-anchor="middle">
+        <circle cx="120" cy="70" r="26" fill="#6b4c9a"/><text x="120" y="75">خودپسندی</text>
+        <circle cx="260" cy="70" r="26" fill="#6b4c9a"/><text x="260" y="75">منّت</text>
+        <circle cx="400" cy="70" r="26" fill="#6b4c9a"/><text x="400" y="75">ولایت</text>
+        <circle cx="540" cy="70" r="26" fill="#6b4c9a"/><text x="540" y="75">نعمت</text>
+        <circle cx="680" cy="70" r="26" fill="#6b4c9a"/><text x="680" y="75">رضای مردم</text>
+        <circle cx="820" cy="70" r="26" fill="#6b4c9a"/><text x="820" y="75">خشم خدا</text>
+        <circle cx="120" cy="160" r="26" fill="#6b4c9a"/><text x="120" y="165">معامله</text>
+        <circle cx="260" cy="160" r="26" fill="#6b4c9a"/><text x="260" y="165">رستگاری</text>
+        <circle cx="400" cy="160" r="26" fill="#6b4c9a"/><text x="400" y="165">هواهای نفسانی</text>
+        <circle cx="540" cy="160" r="26" fill="#6b4c9a"/><text x="540" y="165">تباهی اعمال</text>
+      </g>
+
+      <!-- ===== یال‌های موضوع به آیه ===== -->
+      <g stroke="#c9d3d8" stroke-width="1.5" fill="none">
+        <!-- خودپسندی (120,70) به آیات -->
+        <line x1="120" y1="96" x2="120" y2="300"/>
+        <line x1="120" y1="96" x2="200" y2="300"/>
+        <line x1="120" y1="96" x2="280" y2="300"/>
+        <line x1="120" y1="96" x2="360" y2="300"/>
+        <line x1="120" y1="96" x2="440" y2="300"/>
+        <!-- منّت (260,70) -->
+        <line x1="260" y1="96" x2="520" y2="300"/>
+        <line x1="260" y1="96" x2="600" y2="300"/>
+        <!-- ولایت (400,70) -->
+        <line x1="400" y1="96" x2="680" y2="300"/>
+        <line x1="400" y1="96" x2="760" y2="300"/>
+        <line x1="400" y1="96" x2="840" y2="300"/>
+        <line x1="400" y1="96" x2="920" y2="300"/>
+        <!-- نعمت (540,70) -->
+        <line x1="540" y1="96" x2="120" y2="420"/>
+        <line x1="540" y1="96" x2="200" y2="420"/>
+        <line x1="540" y1="96" x2="280" y2="420"/>
+        <line x1="540" y1="96" x2="360" y2="420"/>
+        <line x1="540" y1="96" x2="440" y2="420"/>
+        <!-- رضای مردم (680,70) -->
+        <line x1="680" y1="96" x2="520" y2="420"/>
+        <line x1="680" y1="96" x2="600" y2="420"/>
+        <line x1="680" y1="96" x2="680" y2="420"/>
+        <!-- خشم خدا (820,70) -->
+        <line x1="820" y1="96" x2="600" y2="420"/>
+        <line x1="820" y1="96" x2="760" y2="420"/>
+        <line x1="820" y1="96" x2="840" y2="420"/>
+        <!-- معامله (120,160) -->
+        <line x1="120" y1="186" x2="840" y2="420"/>
+        <line x1="120" y1="186" x2="920" y2="420"/>
+        <line x1="120" y1="186" x2="680" y2="420"/>
+        <!-- رستگاری (260,160) -->
+        <line x1="260" y1="186" x2="200" y2="300"/>
+        <line x1="260" y1="186" x2="920" y2="420"/>
+        <!-- هواهای نفسانی (400,160) -->
+        <line x1="400" y1="186" x2="120" y2="300"/>
+        <!-- تباهی اعمال (540,160) -->
+        <line x1="540" y1="186" x2="200" y2="300"/>
+        <line x1="540" y1="186" x2="920" y2="420"/>
+      </g>
+
+      <!-- ===== لایه ۲: آیات (وسط، آبی) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+        <!-- ردیف اول آیات (y=300) -->
+        <circle cx="120" cy="300" r="22" fill="#2a6f97"/><text x="120" y="304">فاطر ۸</text>
+        <circle cx="200" cy="300" r="22" fill="#2a6f97"/><text x="200" y="304">کهف ۱۰۴</text>
+        <circle cx="280" cy="300" r="22" fill="#2a6f97"/><text x="280" y="304">توبه ۲۵</text>
+        <circle cx="360" cy="300" r="22" fill="#2a6f97"/><text x="360" y="304">نجم ۳۲</text>
+        <circle cx="440" cy="300" r="22" fill="#2a6f97"/><text x="440" y="304">نساء ۴۹</text>
+        <circle cx="520" cy="300" r="22" fill="#2a6f97"/><text x="520" y="304">حجرات ۱۷</text>
+        <circle cx="600" cy="300" r="22" fill="#2a6f97"/><text x="600" y="304">آل‌عمران ۱۶۴</text>
+        <circle cx="680" cy="300" r="22" fill="#2a6f97"/><text x="680" y="304">نساء ۵۹</text>
+        <circle cx="760" cy="300" r="22" fill="#2a6f97"/><text x="760" y="304">مائده ۵۵</text>
+        <circle cx="840" cy="300" r="22" fill="#2a6f97"/><text x="840" y="304">شوری ۲۳</text>
+        <circle cx="920" cy="300" r="22" fill="#2a6f97"/><text x="920" y="304">احزاب ۳۳</text>
+
+        <!-- ردیف دوم آیات (y=420) -->
+        <circle cx="120" cy="420" r="22" fill="#2a6f97"/><text x="120" y="424">ابراهیم ۲۸</text>
+        <circle cx="200" cy="420" r="22" fill="#2a6f97"/><text x="200" y="424">ابراهیم ۷</text>
+        <circle cx="280" cy="420" r="22" fill="#2a6f97"/><text x="280" y="424">مائده ۳</text>
+        <circle cx="360" cy="420" r="22" fill="#2a6f97"/><text x="360" y="424">تکاثر ۸</text>
+        <circle cx="440" cy="420" r="22" fill="#2a6f97"/><text x="440" y="424">نحل ۱۸</text>
+        <circle cx="520" cy="420" r="22" fill="#2a6f97"/><text x="520" y="424">آل‌عمران ۲۸</text>
+        <circle cx="600" cy="420" r="22" fill="#2a6f97"/><text x="600" y="424">مائده ۵۱</text>
+        <circle cx="680" cy="420" r="22" fill="#2a6f97"/><text x="680" y="424">توبه ۲۴</text>
+        <circle cx="760" cy="420" r="22" fill="#2a6f97"/><text x="760" y="424">محمد ۲۸</text>
+        <circle cx="840" cy="420" r="22" fill="#2a6f97"/><text x="840" y="424">بقره ۲۰۷</text>
+        <circle cx="920" cy="420" r="22" fill="#2a6f97"/><text x="920" y="424">انعام ۱۱۹</text>
+      </g>
+
+      <!-- ===== یال‌های آیه به حدیث ===== -->
+      <g stroke="#c9d3d8" stroke-width="1.5" fill="none">
+        <line x1="120" y1="322" x2="160" y2="560"/>
+        <line x1="200" y1="322" x2="160" y2="560"/>
+        <line x1="280" y1="322" x2="160" y2="560"/>
+        <line x1="360" y1="322" x2="160" y2="560"/>
+        <line x1="440" y1="322" x2="160" y2="560"/>
+        <line x1="520" y1="322" x2="500" y2="560"/>
+        <line x1="600" y1="322" x2="500" y2="560"/>
+        <line x1="680" y1="322" x2="500" y2="560"/>
+        <line x1="760" y1="322" x2="500" y2="560"/>
+        <line x1="840" y1="322" x2="500" y2="560"/>
+        <line x1="920" y1="322" x2="500" y2="560"/>
+        <line x1="520" y1="442" x2="840" y2="560"/>
+        <line x1="600" y1="442" x2="840" y2="560"/>
+        <line x1="680" y1="442" x2="840" y2="560"/>
+        <line x1="760" y1="442" x2="840" y2="560"/>
+        <line x1="840" y1="442" x2="840" y2="560"/>
+        <line x1="920" y1="442" x2="840" y2="560"/>
+        <line x1="120" y1="442" x2="500" y2="560"/>
+        <line x1="200" y1="442" x2="500" y2="560"/>
+        <line x1="280" y1="442" x2="500" y2="560"/>
+        <line x1="360" y1="442" x2="500" y2="560"/>
+        <line x1="440" y1="442" x2="500" y2="560"/>
+      </g>
+
+      <!-- ===== لایه ۳: احادیث (پایین، سبز) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" fill="#fff" text-anchor="middle">
+        <circle cx="160" cy="560" r="30" fill="#0f6e5c"/><text x="160" y="565">حدیث ۱</text>
+        <circle cx="500" cy="560" r="30" fill="#0f6e5c"/><text x="500" y="565">حدیث ۲</text>
+        <circle cx="840" cy="560" r="30" fill="#0f6e5c"/><text x="840" y="565">حدیث ۳</text>
+      </g>
+
+      <!-- ===== برچسب‌های توضیحی زیر گره‌ها ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" fill="#5c6b73" text-anchor="middle">
+        <text x="160" y="610">امام علی (ع)</text>
+        <text x="500" y="610">پیامبر (ص)</text>
+        <text x="840" y="610">امام حسین (ع)</text>
+      </g>
+
+      <!-- ===== عنوان لایه‌ها ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="#5c6b73" text-anchor="middle">
+        <text x="500" y="30" font-weight="700" fill="#6b4c9a">لایه موضوعات (گره واسط)</text>
+        <text x="500" y="270" font-weight="700" fill="#2a6f97">لایه آیات قرآنی</text>
+        <text x="500" y="530" font-weight="700" fill="#0f6e5c">لایه احادیث</text>
+      </g>
+    </svg>
+  </div>
 
   <!-- جدول ۱: سه‌قطبی -->
   <div class="card">
@@ -96,7 +236,7 @@
     </table>
   </div>
 
-  <!-- جدول ۲: ارتباطات بین‌قرآنی -->
+  <!-- جدول ۲: بین‌قرآنی -->
   <div class="card">
     <h2>جدول ۲ — ارتباطات بین‌قرآنی (قرآن ↔ قرآن از طریق موضوع)</h2>
     <table>
@@ -109,89 +249,24 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>نعمت</td>
-          <td>ابراهیم ۲۸ (کفران نعمت)</td>
-          <td>ابراهیم ۷ (شکرگزاری)</td>
-          <td>تقابل (منفی ↔ مثبت)</td>
-        </tr>
-        <tr>
-          <td>نعمت</td>
-          <td>ابراهیم ۲۸</td>
-          <td>مائده ۳ (اتمام نعمت)</td>
-          <td>تعریف ایجابی ↔ هشدار معکوس</td>
-        </tr>
-        <tr>
-          <td>نعمت</td>
-          <td>ابراهیم ۲۸</td>
-          <td>تکاثر ۸ (نعیم)</td>
-          <td>هشدار ↔ مسئولیت</td>
-        </tr>
-        <tr>
-          <td>نعمت</td>
-          <td>ابراهیم ۲۸</td>
-          <td>نحل ۱۸ (نعمت‌های بی‌شمار)</td>
-          <td>هشدار ↔ گستره</td>
-        </tr>
-        <tr>
-          <td>ولایت</td>
-          <td>نساء ۵۹ (اولی الامر)</td>
-          <td>مائده ۵۵ (ولی)</td>
-          <td>تکلیف ↔ مبنای وجودی</td>
-        </tr>
-        <tr>
-          <td>ولایت</td>
-          <td>مائده ۵۵</td>
-          <td>شوری ۲۳ (مودت ذی القربی)</td>
-          <td>مبنای وجودی ↔ اجر رسالت</td>
-        </tr>
-        <tr>
-          <td>ولایت</td>
-          <td>مائده ۵۵</td>
-          <td>احزاب ۳۳ (طهارت اهل بیت)</td>
-          <td>مبنای وجودی ↔ مبنای عصمت</td>
-        </tr>
-        <tr>
-          <td>خودپسندی</td>
-          <td>فاطر ۸ (کردار زشت آراسته)</td>
-          <td>کهف ۱۰۴ (گمان به نیکوکاری)</td>
-          <td>توصیف وضعیت ↔ پیامد</td>
-        </tr>
-        <tr>
-          <td>خودپسندی</td>
-          <td>فاطر ۸</td>
-          <td>توبه ۲۵ (خودپسندی در حنین)</td>
-          <td>توصیف ↔ نمونه تاریخی</td>
-        </tr>
-        <tr>
-          <td>خودپسندی</td>
-          <td>فاطر ۸</td>
-          <td>نجم ۳۲ (نهی از تزکیه نفس)</td>
-          <td>توصیف ↔ نهی</td>
-        </tr>
-        <tr>
-          <td>خشم خدا</td>
-          <td>آل‌عمران ۲۸ (هشدار از خشم)</td>
-          <td>محمد ۲۸ (پیروی از خشم‌آورهای خدا)</td>
-          <td>هشدار ↔ مکانیسم</td>
-        </tr>
-        <tr>
-          <td>خشم خدا</td>
-          <td>آل‌عمران ۲۸</td>
-          <td>توبه ۲۴ (محبوب‌تر بودن تعلقات)</td>
-          <td>هشدار ↔ مصداق</td>
-        </tr>
-        <tr>
-          <td>تباهی اعمال</td>
-          <td>محمد ۲۸</td>
-          <td>کهف ۱۰۴</td>
-          <td>مکانیسم ↔ وضعیت روانی</td>
-        </tr>
+        <tr><td>نعمت</td><td>ابراهیم ۲۸ (کفران نعمت)</td><td>ابراهیم ۷ (شکرگزاری)</td><td>تقابل (منفی ↔ مثبت)</td></tr>
+        <tr><td>نعمت</td><td>ابراهیم ۲۸</td><td>مائده ۳ (اتمام نعمت)</td><td>تعریف ایجابی ↔ هشدار معکوس</td></tr>
+        <tr><td>نعمت</td><td>ابراهیم ۲۸</td><td>تکاثر ۸ (نعیم)</td><td>هشدار ↔ مسئولیت</td></tr>
+        <tr><td>نعمت</td><td>ابراهیم ۲۸</td><td>نحل ۱۸ (نعمت‌های بی‌شمار)</td><td>هشدار ↔ گستره</td></tr>
+        <tr><td>ولایت</td><td>نساء ۵۹ (اولی الامر)</td><td>مائده ۵۵ (ولی)</td><td>تکلیف ↔ مبنای وجودی</td></tr>
+        <tr><td>ولایت</td><td>مائده ۵۵</td><td>شوری ۲۳ (مودت ذی القربی)</td><td>مبنای وجودی ↔ اجر رسالت</td></tr>
+        <tr><td>ولایت</td><td>مائده ۵۵</td><td>احزاب ۳۳ (طهارت اهل بیت)</td><td>مبنای وجودی ↔ مبنای عصمت</td></tr>
+        <tr><td>خودپسندی</td><td>فاطر ۸ (کردار زشت آراسته)</td><td>کهف ۱۰۴ (گمان به نیکوکاری)</td><td>توصیف وضعیت ↔ پیامد</td></tr>
+        <tr><td>خودپسندی</td><td>فاطر ۸</td><td>توبه ۲۵ (خودپسندی در حنین)</td><td>توصیف ↔ نمونه تاریخی</td></tr>
+        <tr><td>خودپسندی</td><td>فاطر ۸</td><td>نجم ۳۲ (نهی از تزکیه نفس)</td><td>توصیف ↔ نهی</td></tr>
+        <tr><td>خشم خدا</td><td>آل‌عمران ۲۸ (هشدار از خشم)</td><td>محمد ۲۸ (پیروی از خشم‌آورهای خدا)</td><td>هشدار ↔ مکانیسم</td></tr>
+        <tr><td>خشم خدا</td><td>آل‌عمران ۲۸</td><td>توبه ۲۴ (محبوب‌تر بودن تعلقات)</td><td>هشدار ↔ مصداق</td></tr>
+        <tr><td>تباهی اعمال</td><td>محمد ۲۸</td><td>کهف ۱۰۴</td><td>مکانیسم ↔ وضعیت روانی</td></tr>
       </tbody>
     </table>
   </div>
 
-  <!-- جدول ۳: ارتباطات بین‌حدیثی -->
+  <!-- جدول ۳: بین‌حدیثی -->
   <div class="card">
     <h2>جدول ۳ — ارتباطات بین‌حدیثی (حدیث ↔ حدیث از طریق موضوع)</h2>
     <table>
@@ -205,34 +280,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>هواهای نفسانی</td>
-          <td>حدیث ۱ (خودپسندی)</td>
-          <td>—</td>
-          <td>حدیث ۳ (رضای مردم)</td>
-          <td>ریشه مشترک: هواهای نفسانی بی‌علم (انعام ۱۱۹)</td>
-        </tr>
-        <tr>
-          <td>تباهی اعمال</td>
-          <td>حدیث ۱ (آسیب عقل)</td>
-          <td>—</td>
-          <td>حدیث ۳ (رستگار نشدن)</td>
-          <td>پیامد مشترک: تباهی (محمد ۲۸؛ کهف ۱۰۴)</td>
-        </tr>
-        <tr>
-          <td>خودمحوری</td>
-          <td>حدیث ۱ (خودپسندی)</td>
-          <td>—</td>
-          <td>حدیث ۳ (رضای مردم)</td>
-          <td>هر دو: مقدم داشتن «خود/مردم» بر «خدا»</td>
-        </tr>
-        <tr>
-          <td>معامله</td>
-          <td>حدیث ۱ (خودپسندی = معامله عقل)</td>
-          <td>حدیث ۲ (منّت = معامله نعمت)</td>
-          <td>حدیث ۳ (رضای مردم = معامله خشم)</td>
-          <td>هر سه: ساختار «مبادله» دارند</td>
-        </tr>
+        <tr><td>هواهای نفسانی</td><td>حدیث ۱ (خودپسندی)</td><td>—</td><td>حدیث ۳ (رضای مردم)</td><td>ریشه مشترک: هواهای نفسانی بی‌علم (انعام ۱۱۹)</td></tr>
+        <tr><td>تباهی اعمال</td><td>حدیث ۱ (آسیب عقل)</td><td>—</td><td>حدیث ۳ (رستگار نشدن)</td><td>پیامد مشترک: تباهی (محمد ۲۸؛ کهف ۱۰۴)</td></tr>
+        <tr><td>خودمحوری</td><td>حدیث ۱ (خودپسندی)</td><td>—</td><td>حدیث ۳ (رضای مردم)</td><td>هر دو: مقدم داشتن «خود/مردم» بر «خدا»</td></tr>
+        <tr><td>معامله</td><td>حدیث ۱ (خودپسندی = معامله عقل)</td><td>حدیث ۲ (منّت = معامله نعمت)</td><td>حدیث ۳ (رضای مردم = معامله خشم)</td><td>هر سه: ساختار «مبادله» دارند</td></tr>
       </tbody>
     </table>
   </div>
@@ -244,106 +295,5 @@
   <div class="footer">گراف معنایی • نمونه اولیه • آماده پرینت / PDF</div>
 
 </div>
-
-<script>
-  const nodes = new vis.DataSet([
-    {id:'t1', label:'خودپسندی', group:'topic'},
-    {id:'t2', label:'منّت خداوند', group:'topic'},
-    {id:'t3', label:'ولایت اهل بیت', group:'topic'},
-    {id:'t4', label:'نعمت خدا', group:'topic'},
-    {id:'t5', label:'رضای مردم', group:'topic'},
-    {id:'t6', label:'خشم خدا', group:'topic'},
-    {id:'t7', label:'معامله', group:'topic'},
-    {id:'t8', label:'رستگاری', group:'topic'},
-    {id:'t9', label:'هواهای نفسانی', group:'topic'},
-    {id:'t10', label:'تباهی اعمال', group:'topic'},
-
-    {id:'q1', label:'فاطر ۸', group:'quran'},
-    {id:'q2', label:'کهف ۱۰۴', group:'quran'},
-    {id:'q3', label:'توبه ۲۵', group:'quran'},
-    {id:'q4', label:'نجم ۳۲', group:'quran'},
-    {id:'q5', label:'نساء ۴۹', group:'quran'},
-    {id:'q6', label:'حجرات ۱۷', group:'quran'},
-    {id:'q7', label:'آل‌عمران ۱۶۴', group:'quran'},
-    {id:'q8', label:'نساء ۵۹', group:'quran'},
-    {id:'q9', label:'مائده ۵۵', group:'quran'},
-    {id:'q10', label:'شوری ۲۳', group:'quran'},
-    {id:'q11', label:'احزاب ۳۳', group:'quran'},
-    {id:'q12', label:'ابراهیم ۲۸', group:'quran'},
-    {id:'q13', label:'ابراهیم ۷', group:'quran'},
-    {id:'q14', label:'مائده ۳', group:'quran'},
-    {id:'q15', label:'تکاثر ۸', group:'quran'},
-    {id:'q16', label:'نحل ۱۸', group:'quran'},
-    {id:'q17', label:'آل‌عمران ۲۸', group:'quran'},
-    {id:'q18', label:'مائده ۵۱', group:'quran'},
-    {id:'q19', label:'توبه ۲۴', group:'quran'},
-    {id:'q20', label:'محمد ۲۸', group:'quran'},
-    {id:'q21', label:'بقره ۲۰۷', group:'quran'},
-    {id:'q22', label:'انعام ۱۱۹', group:'quran'},
-
-    {id:'h1', label:'حدیث ۱ (امام علی)', group:'hadith'},
-    {id:'h2', label:'حدیث ۲ (پیامبر)', group:'hadith'},
-    {id:'h3', label:'حدیث ۳ (امام حسین)', group:'hadith'}
-  ]);
-
-  const edges = new vis.DataSet([
-    {from:'t1', to:'q1'}, {from:'t1', to:'q2'}, {from:'t1', to:'q3'},
-    {from:'t1', to:'q4'}, {from:'t1', to:'q5'},
-    {from:'t2', to:'q6'}, {from:'t2', to:'q7'},
-    {from:'t3', to:'q8'}, {from:'t3', to:'q9'}, {from:'t3', to:'q10'}, {from:'t3', to:'q11'},
-    {from:'t4', to:'q12'}, {from:'t4', to:'q13'}, {from:'t4', to:'q14'},
-    {from:'t4', to:'q15'}, {from:'t4', to:'q16'},
-    {from:'t5', to:'q17'}, {from:'t5', to:'q18'}, {from:'t5', to:'q19'},
-    {from:'t6', to:'q17'}, {from:'t6', to:'q20'}, {from:'t6', to:'q19'},
-    {from:'t7', to:'q21'}, {from:'t7', to:'q19'}, {from:'t7', to:'q20'},
-    {from:'t8', to:'q20'}, {from:'t8', to:'q2'},
-    {from:'t9', to:'q22'},
-    {from:'t10', to:'q20'}, {from:'t10', to:'q2'},
-
-    {from:'t1', to:'h1'},
-    {from:'t2', to:'h2'}, {from:'t3', to:'h2'}, {from:'t4', to:'h2'},
-    {from:'t5', to:'h3'}, {from:'t6', to:'h3'}, {from:'t7', to:'h3'}, {from:'t8', to:'h3'},
-    {from:'t9', to:'h1'}, {from:'t9', to:'h3'},
-    {from:'t10', to:'h1'}, {from:'t10', to:'h3'}
-  ]);
-
-  const container = document.getElementById('network');
-  const data = { nodes, edges };
-  const options = {
-    nodes: {
-      shape: 'dot',
-      size: 18,
-      font: { size: 13, face: 'Vazirmatn' },
-      borderWidth: 2
-    },
-    edges: {
-      color: { color: '#c9d3d8', highlight: '#0f6e5c' },
-      width: 1.5,
-      smooth: { type: 'continuous' }
-    },
-    groups: {
-      topic: {
-        color: { background: '#6b4c9a', border: '#4a3270' },
-        font: { color: '#fff' }
-      },
-      quran: {
-        color: { background: '#2a6f97', border: '#1d4f6b' },
-        font: { color: '#fff' }
-      },
-      hadith: {
-        color: { background: '#0f6e5c', border: '#0a4d40' },
-        font: { color: '#fff' }
-      }
-    },
-    physics: {
-      enabled: true,
-      stabilization: { iterations: 200 },
-      barnesHut: { gravitationalConstant: -8000, springLength: 180 }
-    },
-    interaction: { hover: true, tooltipDelay: 200 }
-  };
-
-  new vis.Network(container, data, options);
-</script>
 </body>
 </html>
