@@ -8,11 +8,9 @@
 
   :root{
     --bg: #f4f1ea;
-    --card: #ffffff;
     --ink: #1f2933;
     --muted: #5c6b73;
     --accent: #0f6e5c;
-    --accent-soft: #e6f2ef;
     --gold: #b08d3c;
     --border: #e2ddd2;
     --shadow: 0 6px 24px rgba(31,41,51,.08);
@@ -39,197 +37,124 @@
     box-shadow: var(--shadow);
     margin-bottom: 22px;
   }
-  .hero .kicker{
-    font-size: .82rem;
-    letter-spacing: .08em;
-    opacity:.85;
-    margin-bottom: 6px;
-  }
-  .hero h1{
-    margin:0 0 8px;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.8;
-  }
-  .hero .sub{
-    font-size: .95rem;
-    opacity:.92;
-  }
+  .hero .kicker{ font-size:.82rem; letter-spacing:.08em; opacity:.85; margin-bottom:6px; }
+  .hero h1{ margin:0 0 8px; font-size:1.4rem; font-weight:700; line-height:1.8; }
+  .hero .sub{ font-size:.95rem; opacity:.92; }
 
   .card{
-    background: var(--card);
-    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 22px 22px 20px;
     box-shadow: var(--shadow);
     margin-bottom: 18px;
+    border: 1px solid rgba(0,0,0,.05);
   }
-
   .card h2{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin:0 0 14px;
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--accent);
+    display:flex; align-items:center; gap:10px;
+    margin:0 0 14px; font-size:1.08rem; font-weight:700;
   }
   .card h2 .num{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:28px; height:28px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: .85rem;
-    font-weight:700;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:50%;
+    font-size:.85rem; font-weight:700;
+    background: rgba(255,255,255,.7);
   }
 
+  .card-1{ background:#e6f2ef; border-right:5px solid #0f6e5c; }
+  .card-1 h2, .card-1 h2 .num{ color:#0f6e5c; }
+  .card-2{ background:#e8f1f8; border-right:5px solid #2a6f97; }
+  .card-2 h2, .card-2 h2 .num{ color:#2a6f97; }
+  .card-3{ background:#f0eaf7; border-right:5px solid #6b4c9a; }
+  .card-3 h2, .card-3 h2 .num{ color:#6b4c9a; }
+  .card-4{ background:#fdf0e3; border-right:5px solid #c46a1a; }
+  .card-4 h2, .card-4 h2 .num{ color:#c46a1a; }
+  .card-5{ background:#edf5ec; border-right:5px solid #3d8b4a; }
+  .card-5 h2, .card-5 h2 .num{ color:#3d8b4a; }
+  .card-6{ background:#fdf8ec; border-right:5px solid #b08d3c; }
+  .card-6 h2, .card-6 h2 .num{ color:#b08d3c; }
+  .card-7{ background:#f0f2f5; border-right:5px solid #5c6b73; }
+  .card-7 h2, .card-7 h2 .num{ color:#5c6b73; }
+
   .hadith-box{
-    background: var(--accent-soft);
-    border-right: 4px solid var(--accent);
+    background: rgba(255,255,255,.65);
+    border-right: 4px solid #0f6e5c;
     border-radius: 10px;
     padding: 14px 16px;
   }
-  .hadith-box .ar{
-    font-size: 1.12rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #14241f;
-  }
-  .hadith-box .fa{
-    color: var(--muted);
-    font-size: .95rem;
-  }
+  .hadith-box .ar{ font-size:1.12rem; font-weight:600; margin-bottom:8px; color:#14241f; }
+  .hadith-box .fa{ color:var(--muted); font-size:.95rem; }
   .hadith-box .src{
-    display:inline-block;
-    margin-top: 8px;
-    font-size: .8rem;
-    color: var(--accent);
-    background:#fff;
-    border:1px solid var(--accent);
-    border-radius: 999px;
-    padding: 2px 10px;
+    display:inline-block; margin-top:8px; font-size:.8rem;
+    color:#0f6e5c; background:#fff; border:1px solid #0f6e5c;
+    border-radius:999px; padding:2px 10px;
   }
 
   .ayah{
-    border:1px solid var(--border);
+    border:1px solid rgba(0,0,0,.06);
     border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 12px;
-    background: #fcfbf8;
+    background: rgba(255,255,255,.75);
   }
   .ayah:last-child{ margin-bottom:0; }
-  .ayah .label{
-    font-size:.78rem;
-    font-weight:700;
-    color: var(--gold);
-    margin-bottom:6px;
-  }
-  .ayah .ar{
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: #14241f;
-  }
-  .ayah .fa{
-    color: var(--muted);
-    font-size: .92rem;
-  }
-  .ayah .ref{
-    margin-top:8px;
-    font-size:.8rem;
-    color: var(--accent);
-  }
+  .ayah .label{ font-size:.78rem; font-weight:700; color:#b08d3c; margin-bottom:6px; }
+  .ayah .ar{ font-size:1.05rem; font-weight:600; margin-bottom:6px; color:#14241f; }
+  .ayah .fa{ color:var(--muted); font-size:.92rem; }
+  .ayah .ref{ margin-top:8px; font-size:.8rem; color:#2a6f97; }
 
-  .prose p{ margin: 0 0 10px; }
+  .prose p{ margin:0 0 10px; }
   .prose p:last-child{ margin-bottom:0; }
-  .prose strong{ color: var(--accent); }
+  .prose strong{ font-weight:700; }
 
   table{
-    width:100%;
-    border-collapse: collapse;
-    font-size: .88rem;
+    width:100%; border-collapse:collapse; font-size:.88rem;
+    background: rgba(255,255,255,.75);
+    border-radius:10px; overflow:hidden;
   }
   thead th{
-    background: var(--accent);
-    color:#fff;
-    padding: 10px 12px;
-    text-align: right;
-    font-weight:600;
+    background:#3d8b4a; color:#fff; padding:10px 12px;
+    text-align:right; font-weight:600;
   }
-  thead th:first-child{ border-radius: 10px 0 0 0; }
-  thead th:last-child{ border-radius: 0 10px 0 0; }
+  thead th:first-child{ border-radius:10px 0 0 0; }
+  thead th:last-child{ border-radius:0 10px 0 0; }
   tbody td{
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
+    padding:10px 12px; border-bottom:1px solid #d8e5d6; vertical-align:top;
   }
-  tbody tr:nth-child(even){ background: #faf8f3; }
+  tbody tr:nth-child(even){ background: rgba(61,139,74,.06); }
   tbody tr:last-child td{ border-bottom:none; }
 
-  .conclusion{
-    background: linear-gradient(135deg, #fdf8ec, #f7efdc);
-    border: 1px solid #eadfbf;
-  }
-  .conclusion h2{ color: var(--gold); }
-  .conclusion h2 .num{ background:#f3e6c6; color: var(--gold); }
-
-  .refs{
-    background: #fafbfc;
-    border: 1px solid var(--border);
-  }
-  .refs h2{ color: var(--muted); }
-  .refs h2 .num{ background:#eef1f4; color: var(--muted); }
-  .refs ul{ margin: 0; padding-right: 18px; }
-  .refs li{ margin-bottom: 4px; font-size:.88rem; color: var(--muted); }
+  .refs ul{ margin:0; padding-right:18px; }
+  .refs li{ margin-bottom:6px; font-size:.88rem; color:#44505a; }
+  .refs a{ color:#2a6f97; text-decoration:none; }
+  .refs a:hover{ text-decoration:underline; }
 
   .note{
-    margin-top: 14px;
-    font-size: .82rem;
-    color: var(--muted);
-    border-top: 1px dashed var(--border);
-    padding-top: 10px;
+    margin-top:14px; font-size:.82rem; color:var(--muted);
+    border-top:1px dashed rgba(0,0,0,.15); padding-top:10px;
   }
 
-  .pdf-btn-wrap{
-    text-align: center;
-    margin: 26px 0 8px;
-  }
+  .pdf-btn-wrap{ text-align:center; margin:26px 0 8px; }
   .pdf-btn{
-    display: inline-block;
-    background: linear-gradient(135deg, #0f6e5c, #14806b);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 14px 38px;
-    font-size: 1rem;
-    font-weight: 600;
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(15,110,92,.30);
-    transition: transform .15s ease, box-shadow .15s ease;
+    display:inline-block;
+    background:linear-gradient(135deg,#0f6e5c,#14806b);
+    color:#fff; border:none; border-radius:999px;
+    padding:14px 38px; font-size:1rem; font-weight:600;
+    font-family:'Vazirmatn',Tahoma,sans-serif; cursor:pointer;
+    box-shadow:0 6px 20px rgba(15,110,92,.30);
+    transition:transform .15s ease, box-shadow .15s ease;
   }
-  .pdf-btn:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(15,110,92,.38);
-  }
+  .pdf-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(15,110,92,.38); }
 
-  .footer{
-    text-align:center;
-    font-size:.78rem;
-    color: var(--muted);
-    margin-top: 10px;
-  }
+  .footer{ text-align:center; font-size:.78rem; color:var(--muted); margin-top:10px; }
 
   @media print{
     body{ background:#fff; padding:0; }
     .card, .hero{ box-shadow:none; }
-    .card{ break-inside: avoid; }
-    .hero{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    table{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .pdf-btn-wrap{ display: none; }
+    .card{ break-inside:avoid; }
+    .hero, .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7{
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    table{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .pdf-btn-wrap{ display:none; }
   }
 </style>
 </head>
@@ -243,7 +168,7 @@
   </div>
 
   <!-- 1 -->
-  <div class="card">
+  <div class="card card-1">
     <h2><span class="num">۱</span> حدیث</h2>
     <div class="hadith-box">
       <div class="ar">مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ</div>
@@ -253,7 +178,7 @@
   </div>
 
   <!-- 2 -->
-  <div class="card">
+  <div class="card card-2">
     <h2><span class="num">۲</span> آیات مرتبط</h2>
 
     <div class="ayah">
@@ -293,13 +218,13 @@
   </div>
 
   <!-- 3 -->
-  <div class="card prose">
+  <div class="card card-3 prose">
     <h2><span class="num">۳</span> خلاصه موضوع</h2>
-    <p>حدیث امام علی (ع) <span style="color:var(--gold)">[غرر الحکم، ح ۸۳۸۰]</span> بیانگر این منطق است: <strong>خودپسندی و رضایت از کردار خویش، مانع تفکر عقلانی می‌شود و در نتیجه عقل آسیب می‌بیند.</strong> قرآن کریم این مضمون را در سه لایه بازتاب داده است: (الف) کردار زشت انسان در نظرش آراسته می‌شود و آن را نیکو می‌پندارد (فاطر ۸؛ کهف ۱۰۴)؛ (ب) نهی از خودستایی و خود را پاک شمردن (نجم ۳۲؛ نساء ۴۹)؛ (ج) نمونه تاریخی خودپسندی که به شکست و بی‌اثری انجامید (توبه ۲۵).</p>
+    <p>حدیث امام علی (ع) <span style="color:#b08d3c">[غرر الحکم، ح ۸۳۸۰]</span> بیانگر این منطق است: <strong>خودپسندی و رضایت از کردار خویش، مانع تفکر عقلانی می‌شود و در نتیجه عقل آسیب می‌بیند.</strong> قرآن کریم این مضمون را در سه لایه بازتاب داده است: (الف) کردار زشت انسان در نظرش آراسته می‌شود و آن را نیکو می‌پندارد (فاطر ۸؛ کهف ۱۰۴)؛ (ب) نهی از خودستایی و خود را پاک شمردن (نجم ۳۲؛ نساء ۴۹)؛ (ج) نمونه تاریخی خودپسندی که به شکست و بی‌اثری انجامید (توبه ۲۵).</p>
   </div>
 
   <!-- 4 -->
-  <div class="card prose">
+  <div class="card card-4 prose">
     <h2><span class="num">۴</span> تفصیل و تبیین دلایل ارتباط</h2>
     <p><strong>فاطر ۸:</strong> این آیه دقیقاً وضعیت روانی «خوش آمدن از کردار خویش» را توصیف می‌کند: «کردار زشتش برای او آراسته شده و آن را نیکو می‌بیند». این همان نقطه‌ای است که عقل آسیب می‌بیند—تمییز میان نیک و بد از دست می‌رود. در آثار اخلاقی اسلامی (مانند شرح اربعین امام خمینی) این آیه مبنای قرآنی «عُجب» ذکر شده است.</p>
     <p><strong>کهف ۱۰۴:</strong> مکمل آیه پیشین است: نه تنها کردار خویش را نیکو می‌پندارند، بلکه «گمان می‌برند در حال نیکوکاری هستند». این همان پیامد «آسیب دیدن عقل» است—فرد نه تنها اشتباه می‌کند، بلکه اشتباه خود را درست می‌بیند.</p>
@@ -310,7 +235,7 @@
   </div>
 
   <!-- 5 -->
-  <div class="card">
+  <div class="card card-5">
     <h2><span class="num">۵</span> جدول تطبیق</h2>
     <table>
       <thead>
@@ -351,18 +276,18 @@
   </div>
 
   <!-- 6 -->
-  <div class="card conclusion prose">
+  <div class="card card-6 prose">
     <h2><span class="num">۶</span> جمع‌بندی</h2>
-    <p>کلام امام علی (ع) «مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ» <span style="color:var(--gold)">[غرر الحکم، ح ۸۳۸۰]</span> <strong>استنتاج و بسط</strong> آیات قرآنی است، نه نقل کلمه‌به‌کلمه. دقیق‌ترین مبانی قرآنی آن دو آیه فاطر ۸ و کهف ۱۰۴ هستند که وضعیت «خودپسندی از کردار خویش» و پیامد آن (زوال تمییز عقلانی) را به‌روشنی تصویر می‌کنند. آیات توبه ۲۵، نجم ۳۲ و نساء ۴۹ لایه‌های تکمیلی را می‌افزایند. این تطبیق، مصداق «عرضه حدیث بر قرآن» در چارچوب «فقه الحدیث» است.</p>
+    <p>کلام امام علی (ع) «مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ» <span style="color:#b08d3c">[غرر الحکم، ح ۸۳۸۰]</span> <strong>استنتاج و بسط</strong> آیات قرآنی است، نه نقل کلمه‌به‌کلمه. دقیق‌ترین مبانی قرآنی آن دو آیه فاطر ۸ و کهف ۱۰۴ هستند که وضعیت «خودپسندی از کردار خویش» و پیامد آن (زوال تمییز عقلانی) را به‌روشنی تصویر می‌کنند. آیات توبه ۲۵، نجم ۳۲ و نساء ۴۹ لایه‌های تکمیلی را می‌افزایند. این تطبیق، مصداق «عرضه حدیث بر قرآن» در چارچوب «فقه الحدیث» است.</p>
   </div>
 
   <!-- 7 -->
-  <div class="card refs">
+  <div class="card card-7 refs">
     <h2><span class="num">۷</span> مراجع</h2>
     <ul>
-      <li><strong>حدیث:</strong> غرر الحکم، ح ۸۳۸۰؛ شرح خوانساری بر غرر الحکم، ج ۵، ص ۲۸۳؛ تصنیف غرر الحکم، ص ۳۷۰</li>
-      <li><strong>آیات:</strong> فاطر (۳۵) ۸؛ کهف (۱۸) ۱۰۴؛ توبه (۹) ۲۵؛ نجم (۵۳) ۳۲؛ نساء (۴) ۴۹</li>
-      <li><strong>تفاسیر و منابع روایی:</strong> تفسیر المیزان؛ تفسیر نورالثقلین؛ تفسیر البرهان (ذیل آیات مذکور)</li>
+      <li><strong>حدیث:</strong> غرر الحکم، ح ۸۳۸۰ — <a href="https://lib.eshia.ir/11002/1/8380" target="_blank">مشاهده در کتابخانه شیعه</a>؛ شرح خوانساری بر غرر الحکم، ج ۵، ص ۲۸۳؛ تصنیف غرر الحکم، ص ۳۷۰</li>
+      <li><strong>آیات:</strong> فاطر (۳۵) ۸ — <a href="https://quran.com/35/8" target="_blank">مشاهده</a>؛ کهف (۱۸) ۱۰۴ — <a href="https://quran.com/18/104" target="_blank">مشاهده</a>؛ توبه (۹) ۲۵ — <a href="https://quran.com/9/25" target="_blank">مشاهده</a>؛ نجم (۵۳) ۳۲ — <a href="https://quran.com/53/32" target="_blank">مشاهده</a>؛ نساء (۴) ۴۹ — <a href="https://quran.com/4/49" target="_blank">مشاهده</a></li>
+      <li><strong>تفاسیر:</strong> تفسیر المیزان — <a href="https://lib.eshia.ir/11016" target="_blank">مشاهده</a>؛ تفسیر نورالثقلین — <a href="https://lib.eshia.ir/11010" target="_blank">مشاهده</a>؛ تفسیر البرهان — <a href="https://lib.eshia.ir/11009" target="_blank">مشاهده</a></li>
     </ul>
   </div>
 
