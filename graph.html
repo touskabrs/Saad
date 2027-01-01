@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>گراف معنایی — قرآن ↔ موضوع ↔ حدیث</title>
+<title>گراف معنایی — دو قطبی و سه قطبی</title>
 <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
@@ -27,10 +27,13 @@
                margin-left:6px;vertical-align:middle}
   .dot-quran{background:#2a6f97}
   .dot-hadith{background:#0f6e5c}
+  .dot-topic{background:#6b4c9a}
   .dot-edge{background:#6b4c9a}
   .dot-qq{background:#2a6f97}
   .dot-hh{background:#0f6e5c}
-  #network{width:100%;height:700px;background:#fff;border:1px solid var(--border);
+  #network1{width:100%;height:640px;background:#fff;border:1px solid var(--border);
+           border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px}
+  #network2{width:100%;height:700px;background:#fff;border:1px solid var(--border);
            border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px}
   .graph-wrap{background:#fff;border:1px solid var(--border);
               border-radius:16px;box-shadow:var(--shadow);
@@ -43,6 +46,9 @@
   thead th{background:var(--accent);color:#fff;padding:8px 10px;text-align:right}
   tbody td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
   tbody tr:nth-child(even){background:#faf8f3}
+  .section-title{color:var(--accent);font-size:1.1rem;font-weight:700;
+                 margin:26px 0 10px;padding-bottom:6px;
+                 border-bottom:2px solid var(--accent)}
   .pdf-btn-wrap{text-align:center;margin:22px 0 8px}
   .pdf-btn{background:linear-gradient(135deg,#0f6e5c,#14806b);color:#fff;
            border:none;border-radius:999px;padding:12px 34px;font-size:.95rem;
@@ -51,7 +57,7 @@
   .footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:10px}
   @media print{
     body{background:#fff;padding:0}
-    #network{height:500px}
+    #network1,#network2{height:500px}
     .pdf-btn-wrap{display:none}
     .hero,.card,.legend,.graph-wrap{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
@@ -61,174 +67,28 @@
 <div class="page">
 
   <div class="hero">
-    <h1>گراف معنایی — قرآن ↔ موضوع ↔ حدیث</h1>
-    <div class="sub">سه نوع ارتباط: قرآن↔حدیث (بنفش) • قرآن↔قرآن (آبی) • حدیث↔حدیث (سبز)</div>
+    <h1>گراف معنایی — دو قطبی و سه قطبی</h1>
+    <div class="sub">قرآن ↔ حدیث ↔ موضوع • چهار گراف + سه جدول</div>
   </div>
 
   <div class="legend">
     <span><span class="dot dot-quran"></span> آیه قرآنی (گره)</span>
     <span><span class="dot dot-hadith"></span> حدیث (گره)</span>
-    <span><span class="dot dot-edge"></span> موضوع قرآن↔حدیث (بنفش)</span>
-    <span><span class="dot dot-qq"></span> موضوع قرآن↔قرآن (آبی)</span>
-    <span><span class="dot dot-hh"></span> موضوع حدیث↔حدیث (سبز)</span>
+    <span><span class="dot dot-topic"></span> موضوع (گره در سه‌قطبی / یال در دو‌قطبی)</span>
     <span style="margin-right:auto;color:var(--muted);font-size:.8rem">
-      گراف ۱: لرزان (Vis.js) • گراف ۲: SVG آفلاین
+      جداول → گراف دو قطبی → گراف سه قطبی
     </span>
   </div>
 
-  <h2 style="color:var(--accent);font-size:1.05rem;margin:18px 0 8px">گراف ۱ — لرزان (Vis.js)</h2>
-  <div id="network"></div>
-
-  <h2 style="color:var(--accent);font-size:1.05rem;margin:18px 0 8px">گراف ۲ — SVG آفلاین (برای ویندوز ۷ و موبایل)</h2>
-  <div class="graph-wrap">
-    <svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="1000" height="760" fill="#fcfbf8"/>
-
-      <!-- ===== یال‌های قرآن ↔ قرآن (آبی) ===== -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#2a6f97" text-anchor="middle">
-        <line x1="120" y1="300" x2="200" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="160" y="280">نعمت</text>
-        <line x1="120" y1="420" x2="200" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="160" y="400">نعمت</text>
-        <line x1="120" y1="420" x2="280" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="200" y="400">نعمت</text>
-        <line x1="120" y1="420" x2="360" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="240" y="400">نعمت</text>
-        <line x1="120" y1="420" x2="440" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="280" y="400">نعمت</text>
-        <line x1="680" y1="300" x2="760" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="720" y="280">ولایت</text>
-        <line x1="760" y1="300" x2="840" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="800" y="280">ولایت</text>
-        <line x1="760" y1="300" x2="920" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="840" y="280">ولایت</text>
-        <line x1="120" y1="300" x2="200" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="160" y="315">خودپسندی</text>
-        <line x1="280" y1="300" x2="440" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="360" y="315">خودپسندی</text>
-        <line x1="200" y1="420" x2="760" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="480" y="410">تباهی اعمال</text>
-      </g>
-
-      <!-- ===== یال‌های حدیث ↔ حدیث (سبز) ===== -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#0f6e5c" text-anchor="middle">
-        <line x1="160" y1="560" x2="840" y2="560" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="500" y="550">هواهای نفسانی</text>
-        <line x1="160" y1="580" x2="840" y2="580" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="500" y="600">تباهی اعمال</text>
-        <line x1="160" y1="600" x2="840" y2="600" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="500" y="630">خودمحوری</text>
-        <line x1="160" y1="620" x2="500" y2="620" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="330" y="650">معامله</text>
-        <line x1="500" y1="620" x2="840" y2="620" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="670" y="650">معامله</text>
-      </g>
-
-      <!-- ===== یال‌های قرآن ↔ حدیث (بنفش) ===== -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#6b4c9a" text-anchor="middle">
-        <line x1="120" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="140" y="440">خودپسندی</text>
-        <line x1="200" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="180" y="440">خودپسندی</text>
-        <line x1="280" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="220" y="440">خودپسندی</text>
-        <line x1="360" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="260" y="440">خودپسندی</text>
-        <line x1="440" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="300" y="440">خودپسندی</text>
-
-        <line x1="520" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="510" y="440">منّت</text>
-        <line x1="600" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="550" y="440">منّت</text>
-
-        <line x1="680" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="590" y="440">ولایت</text>
-        <line x1="760" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="630" y="440">ولایت</text>
-        <line x1="840" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="670" y="440">ولایت</text>
-        <line x1="920" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="710" y="440">ولایت</text>
-
-        <line x1="120" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="310" y="500">نعمت</text>
-        <line x1="200" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="350" y="500">نعمت</text>
-        <line x1="280" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="390" y="500">نعمت</text>
-        <line x1="360" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="430" y="500">نعمت</text>
-        <line x1="440" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="470" y="500">نعمت</text>
-
-        <line x1="520" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="680" y="500">رضای مردم</text>
-        <line x1="600" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="720" y="500">رضای مردم</text>
-        <line x1="680" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="760" y="500">رضای مردم</text>
-
-        <line x1="760" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="800" y="500">خشم خدا</text>
-        <line x1="920" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
-        <text x="880" y="500">هواهای نفسانی</text>
-      </g>
-
-      <!-- ===== گره‌های قرآن (آبی) ===== -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
-        <circle cx="120" cy="300" r="24" fill="#2a6f97"/><text x="120" y="304">فاطر ۸</text>
-        <circle cx="200" cy="300" r="24" fill="#2a6f97"/><text x="200" y="304">کهف ۱۰۴</text>
-        <circle cx="280" cy="300" r="24" fill="#2a6f97"/><text x="280" y="304">توبه ۲۵</text>
-        <circle cx="360" cy="300" r="24" fill="#2a6f97"/><text x="360" y="304">نجم ۳۲</text>
-        <circle cx="440" cy="300" r="24" fill="#2a6f97"/><text x="440" y="304">نساء ۴۹</text>
-        <circle cx="520" cy="300" r="24" fill="#2a6f97"/><text x="520" y="304">حجرات ۱۷</text>
-        <circle cx="600" cy="300" r="24" fill="#2a6f97"/><text x="600" y="304">آل‌عمران ۱۶۴</text>
-        <circle cx="680" cy="300" r="24" fill="#2a6f97"/><text x="680" y="304">نساء ۵۹</text>
-        <circle cx="760" cy="300" r="24" fill="#2a6f97"/><text x="760" y="304">مائده ۵۵</text>
-        <circle cx="840" cy="300" r="24" fill="#2a6f97"/><text x="840" y="304">شوری ۲۳</text>
-        <circle cx="920" cy="300" r="24" fill="#2a6f97"/><text x="920" y="304">احزاب ۳۳</text>
-
-        <circle cx="120" cy="420" r="24" fill="#2a6f97"/><text x="120" y="424">ابراهیم ۲۸</text>
-        <circle cx="200" cy="420" r="24" fill="#2a6f97"/><text x="200" y="424">ابراهیم ۷</text>
-        <circle cx="280" cy="420" r="24" fill="#2a6f97"/><text x="280" y="424">مائده ۳</text>
-        <circle cx="360" cy="420" r="24" fill="#2a6f97"/><text x="360" y="424">تکاثر ۸</text>
-        <circle cx="440" cy="420" r="24" fill="#2a6f97"/><text x="440" y="424">نحل ۱۸</text>
-        <circle cx="520" cy="420" r="24" fill="#2a6f97"/><text x="520" y="424">آل‌عمران ۲۸</text>
-        <circle cx="600" cy="420" r="24" fill="#2a6f97"/><text x="600" y="424">مائده ۵۱</text>
-        <circle cx="680" cy="420" r="24" fill="#2a6f97"/><text x="680" y="424">توبه ۲۴</text>
-        <circle cx="760" cy="420" r="24" fill="#2a6f97"/><text x="760" y="424">محمد ۲۸</text>
-        <circle cx="840" cy="420" r="24" fill="#2a6f97"/><text x="840" y="424">بقره ۲۰۷</text>
-        <circle cx="920" cy="420" r="24" fill="#2a6f97"/><text x="920" y="424">انعام ۱۱۹</text>
-      </g>
-
-      <!-- ===== گره‌های حدیث (سبز) ===== -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" fill="#fff" text-anchor="middle">
-        <circle cx="160" cy="560" r="32" fill="#0f6e5c"/><text x="160" y="565">حدیث ۱</text>
-        <circle cx="500" cy="560" r="32" fill="#0f6e5c"/><text x="500" y="565">حدیث ۲</text>
-        <circle cx="840" cy="560" r="32" fill="#0f6e5c"/><text x="840" y="565">حدیث ۳</text>
-      </g>
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" fill="#5c6b73" text-anchor="middle">
-        <text x="160" y="615">امام علی (ع)</text>
-        <text x="500" y="615">پیامبر (ص)</text>
-        <text x="840" y="615">امام حسین (ع)</text>
-      </g>
-
-      <!-- عنوان لایه‌ها -->
-      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="#5c6b73" text-anchor="middle">
-        <text x="500" y="30" font-weight="700" fill="#2a6f97">لایه آیات قرآنی (گره)</text>
-        <text x="500" y="270" font-weight="700" fill="#6b4c9a">لایه موضوعات (یال / اتصال)</text>
-        <text x="500" y="530" font-weight="700" fill="#0f6e5c">لایه احادیث (گره)</text>
-      </g>
-    </svg>
-  </div>
+  <!-- ================= جداول سه‌گانه ================= -->
+  <h2 class="section-title">جداول سه‌گانه</h2>
 
   <div class="card">
     <h2>جدول ۱ — سه‌قطبی: قرآن ← موضوع ← حدیث</h2>
     <table>
       <thead>
         <tr>
-          <th>موضوع (یال / اتصال)</th>
+          <th>موضوع (گره واسط)</th>
           <th>آیات مرتبط (گره)</th>
           <th>احادیث مرتبط (گره)</th>
         </tr>
@@ -253,7 +113,7 @@
     <table>
       <thead>
         <tr>
-          <th>موضوع مشترک (یال)</th>
+          <th>موضوع مشترک</th>
           <th>آیه ۱</th>
           <th>آیه ۲</th>
           <th>نوع ارتباط</th>
@@ -282,7 +142,7 @@
     <table>
       <thead>
         <tr>
-          <th>موضوع مشترک (یال)</th>
+          <th>موضوع مشترک</th>
           <th>حدیث ۱</th>
           <th>حدیث ۲</th>
           <th>حدیث ۳</th>
@@ -298,16 +158,323 @@
     </table>
   </div>
 
+  <!-- ================= گراف دو قطبی ================= -->
+  <h2 class="section-title">گراف دو قطبی — قرآن و حدیث</h2>
+
+  <h3 style="color:var(--accent);font-size:.98rem;margin:14px 0 8px">گراف دو قطبی ۱ — لرزان (Vis.js)</h3>
+  <div id="network1"></div>
+
+  <h3 style="color:var(--accent);font-size:.98rem;margin:14px 0 8px">گراف دو قطبی ۲ — SVG آفلاین (ویندوز ۷ و موبایل)</h3>
+  <div class="graph-wrap">
+    <svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1000" height="700" fill="#fcfbf8"/>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#2a6f97" text-anchor="middle">
+        <line x1="120" y1="300" x2="200" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="160" y="280">نعمت</text>
+        <line x1="120" y1="420" x2="200" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="160" y="400">نعمت</text>
+        <line x1="120" y1="420" x2="280" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="200" y="400">نعمت</text>
+        <line x1="120" y1="420" x2="360" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="240" y="400">نعمت</text>
+        <line x1="120" y1="420" x2="440" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="280" y="400">نعمت</text>
+        <line x1="680" y1="300" x2="760" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="720" y="280">ولایت</text>
+        <line x1="760" y1="300" x2="840" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="800" y="280">ولایت</text>
+        <line x1="760" y1="300" x2="920" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="840" y="280">ولایت</text>
+        <line x1="120" y1="300" x2="200" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="160" y="315">خودپسندی</text>
+        <line x1="280" y1="300" x2="440" y2="300" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="360" y="315">خودپسندی</text>
+        <line x1="200" y1="420" x2="760" y2="420" stroke="#2a6f97" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="480" y="410">تباهی اعمال</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#0f6e5c" text-anchor="middle">
+        <line x1="160" y1="560" x2="840" y2="560" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="500" y="550">هواهای نفسانی</text>
+        <line x1="160" y1="580" x2="840" y2="580" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="500" y="600">تباهی اعمال</text>
+        <line x1="160" y1="600" x2="840" y2="600" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="500" y="630">خودمحوری</text>
+        <line x1="160" y1="620" x2="500" y2="620" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="330" y="650">معامله</text>
+        <line x1="500" y1="620" x2="840" y2="620" stroke="#0f6e5c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="670" y="650">معامله</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#6b4c9a" text-anchor="middle">
+        <line x1="120" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="140" y="440">خودپسندی</text>
+        <line x1="200" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="180" y="440">خودپسندی</text>
+        <line x1="280" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="220" y="440">خودپسندی</text>
+        <line x1="360" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="260" y="440">خودپسندی</text>
+        <line x1="440" y1="300" x2="160" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="300" y="440">خودپسندی</text>
+        <line x1="520" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="510" y="440">منّت</text>
+        <line x1="600" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="550" y="440">منّت</text>
+        <line x1="680" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="590" y="440">ولایت</text>
+        <line x1="760" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="630" y="440">ولایت</text>
+        <line x1="840" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="670" y="440">ولایت</text>
+        <line x1="920" y1="300" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="710" y="440">ولایت</text>
+        <line x1="120" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="310" y="500">نعمت</text>
+        <line x1="200" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="350" y="500">نعمت</text>
+        <line x1="280" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="390" y="500">نعمت</text>
+        <line x1="360" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="430" y="500">نعمت</text>
+        <line x1="440" y1="420" x2="500" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="470" y="500">نعمت</text>
+        <line x1="520" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="680" y="500">رضای مردم</text>
+        <line x1="600" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="720" y="500">رضای مردم</text>
+        <line x1="680" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="760" y="500">رضای مردم</text>
+        <line x1="760" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="800" y="500">خشم خدا</text>
+        <line x1="920" y1="420" x2="840" y2="560" stroke="#6b4c9a" stroke-width="2"/>
+        <text x="880" y="500">هواهای نفسانی</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+        <circle cx="120" cy="300" r="24" fill="#2a6f97"/><text x="120" y="304">فاطر ۸</text>
+        <circle cx="200" cy="300" r="24" fill="#2a6f97"/><text x="200" y="304">کهف ۱۰۴</text>
+        <circle cx="280" cy="300" r="24" fill="#2a6f97"/><text x="280" y="304">توبه ۲۵</text>
+        <circle cx="360" cy="300" r="24" fill="#2a6f97"/><text x="360" y="304">نجم ۳۲</text>
+        <circle cx="440" cy="300" r="24" fill="#2a6f97"/><text x="440" y="304">نساء ۴۹</text>
+        <circle cx="520" cy="300" r="24" fill="#2a6f97"/><text x="520" y="304">حجرات ۱۷</text>
+        <circle cx="600" cy="300" r="24" fill="#2a6f97"/><text x="600" y="304">آل‌عمران ۱۶۴</text>
+        <circle cx="680" cy="300" r="24" fill="#2a6f97"/><text x="680" y="304">نساء ۵۹</text>
+        <circle cx="760" cy="300" r="24" fill="#2a6f97"/><text x="760" y="304">مائده ۵۵</text>
+        <circle cx="840" cy="300" r="24" fill="#2a6f97"/><text x="840" y="304">شوری ۲۳</text>
+        <circle cx="920" cy="300" r="24" fill="#2a6f97"/><text x="920" y="304">احزاب ۳۳</text>
+        <circle cx="120" cy="420" r="24" fill="#2a6f97"/><text x="120" y="424">ابراهیم ۲۸</text>
+        <circle cx="200" cy="420" r="24" fill="#2a6f97"/><text x="200" y="424">ابراهیم ۷</text>
+        <circle cx="280" cy="420" r="24" fill="#2a6f97"/><text x="280" y="424">مائده ۳</text>
+        <circle cx="360" cy="420" r="24" fill="#2a6f97"/><text x="360" y="424">تکاثر ۸</text>
+        <circle cx="440" cy="420" r="24" fill="#2a6f97"/><text x="440" y="424">نحل ۱۸</text>
+        <circle cx="520" cy="420" r="24" fill="#2a6f97"/><text x="520" y="424">آل‌عمران ۲۸</text>
+        <circle cx="600" cy="420" r="24" fill="#2a6f97"/><text x="600" y="424">مائده ۵۱</text>
+        <circle cx="680" cy="420" r="24" fill="#2a6f97"/><text x="680" y="424">توبه ۲۴</text>
+        <circle cx="760" cy="420" r="24" fill="#2a6f97"/><text x="760" y="424">محمد ۲۸</text>
+        <circle cx="840" cy="420" r="24" fill="#2a6f97"/><text x="840" y="424">بقره ۲۰۷</text>
+        <circle cx="920" cy="420" r="24" fill="#2a6f97"/><text x="920" y="424">انعام ۱۱۹</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" fill="#fff" text-anchor="middle">
+        <circle cx="160" cy="560" r="32" fill="#0f6e5c"/><text x="160" y="565">حدیث ۱</text>
+        <circle cx="500" cy="560" r="32" fill="#0f6e5c"/><text x="500" y="565">حدیث ۲</text>
+        <circle cx="840" cy="560" r="32" fill="#0f6e5c"/><text x="840" y="565">حدیث ۳</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" fill="#5c6b73" text-anchor="middle">
+        <text x="160" y="615">امام علی (ع)</text>
+        <text x="500" y="615">پیامبر (ص)</text>
+        <text x="840" y="615">امام حسین (ع)</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="#5c6b73" text-anchor="middle">
+        <text x="500" y="30" font-weight="700" fill="#2a6f97">لایه آیات قرآنی (گره)</text>
+        <text x="500" y="270" font-weight="700" fill="#6b4c9a">لایه موضوعات (یال / اتصال)</text>
+        <text x="500" y="530" font-weight="700" fill="#0f6e5c">لایه احادیث (گره)</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ================= گراف سه قطبی ================= -->
+  <h2 class="section-title">گراف سه قطبی — قرآن، حدیث، موضوع</h2>
+
+  <h3 style="color:var(--accent);font-size:.98rem;margin:14px 0 8px">گراف سه قطبی ۱ — لرزان (Vis.js)</h3>
+  <div id="network2"></div>
+
+  <h3 style="color:var(--accent);font-size:.98rem;margin:14px 0 8px">گراف سه قطبی ۲ — SVG آفلاین (ویندوز ۷ و موبایل)</h3>
+  <div class="graph-wrap">
+    <svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1000" height="760" fill="#fcfbf8"/>
+
+      <!-- ===== یال‌های قرآن ↔ موضوع (برچسب = نوع ارتباط) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#2a6f97" text-anchor="middle">
+        <line x1="120" y1="300" x2="160" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="130" y="230">توصیف وضعیت</text>
+        <line x1="200" y1="300" x2="160" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="170" y="230">پیامد</text>
+        <line x1="280" y1="300" x2="160" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="210" y="230">نمونه تاریخی</text>
+        <line x1="360" y1="300" x2="160" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="250" y="230">نهی</text>
+        <line x1="440" y1="300" x2="160" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="290" y="230">نکوهش</text>
+
+        <line x1="520" y1="300" x2="500" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="500" y="230">هدایت به ایمان</text>
+        <line x1="600" y1="300" x2="500" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="540" y="230">بعثت + تزکیه</text>
+
+        <line x1="680" y1="300" x2="760" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="730" y="230">تکلیف</text>
+        <line x1="760" y1="300" x2="760" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="760" y="230">مبنای وجودی</text>
+        <line x1="840" y1="300" x2="760" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="800" y="230">اجر رسالت</text>
+        <line x1="920" y1="300" x2="760" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="840" y="230">مبنای عصمت</text>
+
+        <line x1="120" y1="420" x2="300" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="210" y="410">هشدار معکوس</text>
+        <line x1="200" y1="420" x2="300" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="250" y="410">مسیر ایجابی</text>
+        <line x1="280" y1="420" x2="300" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="290" y="410">تعریف ایجابی</text>
+        <line x1="360" y1="420" x2="300" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="330" y="410">مسئولیت</text>
+        <line x1="440" y1="420" x2="300" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="370" y="410">گستره</text>
+
+        <line x1="520" y1="420" x2="600" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="560" y="410">رضای مردم</text>
+        <line x1="600" y1="420" x2="600" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="600" y="410">رضای مردم</text>
+        <line x1="680" y1="420" x2="600" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="640" y="410">رضای مردم</text>
+
+        <line x1="520" y1="420" x2="760" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="640" y="450">خشم خدا</text>
+        <line x1="760" y1="420" x2="760" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="760" y="450">خشم خدا</text>
+        <line x1="840" y1="420" x2="760" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="800" y="450">خشم خدا</text>
+
+        <line x1="840" y1="420" x2="920" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="880" y="450">معامله</text>
+        <line x1="680" y1="420" x2="920" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="800" y="450">معامله</text>
+        <line x1="760" y1="420" x2="920" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="840" y="450">معامله</text>
+
+        <line x1="200" y1="300" x2="200" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="200" y="230">رستگاری</text>
+        <line x1="920" y1="420" x2="920" y2="150" stroke="#2a6f97" stroke-width="2"/>
+        <text x="940" y="280">هواهای نفسانی</text>
+        <line x1="200" y1="300" x2="760" y2="420" stroke="#2a6f97" stroke-width="2"/>
+        <text x="480" y="370">تباهی اعمال</text>
+      </g>
+
+      <!-- ===== یال‌های حدیث ↔ موضوع (برچسب = نوع ارتباط) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="8" fill="#0f6e5c" text-anchor="middle">
+        <line x1="160" y1="560" x2="160" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="180" y="380">خودپسندی</text>
+        <line x1="160" y1="560" x2="200" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="180" y="400">رستگاری</text>
+        <line x1="160" y1="560" x2="920" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="540" y="380">هواهای نفسانی</text>
+        <line x1="160" y1="560" x2="760" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="460" y="490">تباهی اعمال</text>
+        <line x1="160" y1="560" x2="920" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="540" y="490">معامله</text>
+
+        <line x1="500" y1="560" x2="500" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="520" y="380">منّت</text>
+        <line x1="500" y1="560" x2="760" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="630" y="380">ولایت</text>
+        <line x1="500" y1="560" x2="300" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="400" y="490">نعمت</text>
+        <line x1="500" y1="560" x2="920" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="710" y="490">معامله</text>
+
+        <line x1="840" y1="560" x2="600" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="720" y="490">رضای مردم</text>
+        <line x1="840" y1="560" x2="760" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="800" y="490">خشم خدا</text>
+        <line x1="840" y1="560" x2="920" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="880" y="490">معامله</text>
+        <line x1="840" y1="560" x2="200" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="520" y="380">رستگاری</text>
+        <line x1="840" y1="560" x2="920" y2="150" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="880" y="380">هواهای نفسانی</text>
+        <line x1="840" y1="560" x2="760" y2="420" stroke="#0f6e5c" stroke-width="2"/>
+        <text x="800" y="490">تباهی اعمال</text>
+      </g>
+
+      <!-- ===== گره‌های موضوع (بنفش) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+        <circle cx="160" cy="150" r="28" fill="#6b4c9a"/><text x="160" y="155">خودپسندی</text>
+        <circle cx="500" cy="150" r="28" fill="#6b4c9a"/><text x="500" y="155">منّت</text>
+        <circle cx="760" cy="150" r="28" fill="#6b4c9a"/><text x="760" y="155">ولایت</text>
+        <circle cx="300" cy="420" r="28" fill="#6b4c9a"/><text x="300" y="425">نعمت</text>
+        <circle cx="600" cy="420" r="28" fill="#6b4c9a"/><text x="600" y="425">رضای مردم</text>
+        <circle cx="760" cy="420" r="28" fill="#6b4c9a"/><text x="760" y="425">خشم خدا</text>
+        <circle cx="920" cy="420" r="28" fill="#6b4c9a"/><text x="920" y="425">معامله</text>
+        <circle cx="200" cy="150" r="28" fill="#6b4c9a"/><text x="200" y="155">رستگاری</text>
+        <circle cx="920" cy="150" r="28" fill="#6b4c9a"/><text x="920" y="155">هواهای نفسانی</text>
+        <circle cx="760" cy="420" r="28" fill="#6b4c9a"/><text x="760" y="425">تباهی اعمال</text>
+      </g>
+
+      <!-- ===== گره‌های قرآن (آبی) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+        <circle cx="120" cy="300" r="24" fill="#2a6f97"/><text x="120" y="304">فاطر ۸</text>
+        <circle cx="200" cy="300" r="24" fill="#2a6f97"/><text x="200" y="304">کهف ۱۰۴</text>
+        <circle cx="280" cy="300" r="24" fill="#2a6f97"/><text x="280" y="304">توبه ۲۵</text>
+        <circle cx="360" cy="300" r="24" fill="#2a6f97"/><text x="360" y="304">نجم ۳۲</text>
+        <circle cx="440" cy="300" r="24" fill="#2a6f97"/><text x="440" y="304">نساء ۴۹</text>
+        <circle cx="520" cy="300" r="24" fill="#2a6f97"/><text x="520" y="304">حجرات ۱۷</text>
+        <circle cx="600" cy="300" r="24" fill="#2a6f97"/><text x="600" y="304">آل‌عمران ۱۶۴</text>
+        <circle cx="680" cy="300" r="24" fill="#2a6f97"/><text x="680" y="304">نساء ۵۹</text>
+        <circle cx="760" cy="300" r="24" fill="#2a6f97"/><text x="760" y="304">مائده ۵۵</text>
+        <circle cx="840" cy="300" r="24" fill="#2a6f97"/><text x="840" y="304">شوری ۲۳</text>
+        <circle cx="920" cy="300" r="24" fill="#2a6f97"/><text x="920" y="304">احزاب ۳۳</text>
+        <circle cx="120" cy="420" r="24" fill="#2a6f97"/><text x="120" y="424">ابراهیم ۲۸</text>
+        <circle cx="200" cy="420" r="24" fill="#2a6f97"/><text x="200" y="424">ابراهیم ۷</text>
+        <circle cx="280" cy="420" r="24" fill="#2a6f97"/><text x="280" y="424">مائده ۳</text>
+        <circle cx="360" cy="420" r="24" fill="#2a6f97"/><text x="360" y="424">تکاثر ۸</text>
+        <circle cx="440" cy="420" r="24" fill="#2a6f97"/><text x="440" y="424">نحل ۱۸</text>
+        <circle cx="520" cy="420" r="24" fill="#2a6f97"/><text x="520" y="424">آل‌عمران ۲۸</text>
+        <circle cx="600" cy="420" r="24" fill="#2a6f97"/><text x="600" y="424">مائده ۵۱</text>
+        <circle cx="680" cy="420" r="24" fill="#2a6f97"/><text x="680" y="424">توبه ۲۴</text>
+        <circle cx="760" cy="420" r="24" fill="#2a6f97"/><text x="760" y="424">محمد ۲۸</text>
+        <circle cx="840" cy="420" r="24" fill="#2a6f97"/><text x="840" y="424">بقره ۲۰۷</text>
+        <circle cx="920" cy="420" r="24" fill="#2a6f97"/><text x="920" y="424">انعام ۱۱۹</text>
+      </g>
+
+      <!-- ===== گره‌های حدیث (سبز) ===== -->
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" fill="#fff" text-anchor="middle">
+        <circle cx="160" cy="560" r="32" fill="#0f6e5c"/><text x="160" y="565">حدیث ۱</text>
+        <circle cx="500" cy="560" r="32" fill="#0f6e5c"/><text x="500" y="565">حدیث ۲</text>
+        <circle cx="840" cy="560" r="32" fill="#0f6e5c"/><text x="840" y="565">حدیث ۳</text>
+      </g>
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="10" fill="#5c6b73" text-anchor="middle">
+        <text x="160" y="615">امام علی (ع)</text>
+        <text x="500" y="615">پیامبر (ص)</text>
+        <text x="840" y="615">امام حسین (ع)</text>
+      </g>
+
+      <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="#5c6b73" text-anchor="middle">
+        <text x="500" y="30" font-weight="700" fill="#6b4c9a">لایه موضوعات (گره)</text>
+        <text x="500" y="270" font-weight="700" fill="#2a6f97">لایه آیات قرآنی (گره)</text>
+        <text x="500" y="530" font-weight="700" fill="#0f6e5c">لایه احادیث (گره)</text>
+      </g>
+    </svg>
+  </div>
+
   <div class="pdf-btn-wrap">
     <button class="pdf-btn" onclick="window.print()">دانلود PDF</button>
   </div>
 
-  <div class="footer">گراف معنایی • نمونه اولیه • آماده پرینت / PDF</div>
+  <div class="footer">گراف معنایی • دو قطبی و سه قطبی • آماده پرینت / PDF</div>
 
 </div>
 
 <script>
-  const nodes = new vis.DataSet([
+  // ================= گراف دو قطبی (Vis.js) =================
+  const nodes1 = new vis.DataSet([
     {id:'q1', label:'فاطر ۸', group:'quran'},
     {id:'q2', label:'کهف ۱۰۴', group:'quran'},
     {id:'q3', label:'توبه ۲۵', group:'quran'},
@@ -330,14 +497,12 @@
     {id:'q20', label:'محمد ۲۸', group:'quran'},
     {id:'q21', label:'بقره ۲۰۷', group:'quran'},
     {id:'q22', label:'انعام ۱۱۹', group:'quran'},
-
     {id:'h1', label:'حدیث ۱ (امام علی)', group:'hadith'},
     {id:'h2', label:'حدیث ۲ (پیامبر)', group:'hadith'},
     {id:'h3', label:'حدیث ۳ (امام حسین)', group:'hadith'}
   ]);
 
-  const edges = new vis.DataSet([
-    // قرآن ↔ حدیث (بنفش)
+  const edges1 = new vis.DataSet([
     {from:'q1', to:'h1', label:'خودپسندی', color:'#6b4c9a'},
     {from:'q2', to:'h1', label:'خودپسندی', color:'#6b4c9a'},
     {from:'q3', to:'h1', label:'خودپسندی', color:'#6b4c9a'},
@@ -370,7 +535,6 @@
     {from:'q20', to:'h1', label:'تباهی اعمال', color:'#6b4c9a'},
     {from:'q2', to:'h1', label:'تباهی اعمال', color:'#6b4c9a'},
 
-    // قرآن ↔ قرآن (آبی)
     {from:'q12', to:'q13', label:'نعمت', color:'#2a6f97', dashes:true},
     {from:'q12', to:'q14', label:'نعمت', color:'#2a6f97', dashes:true},
     {from:'q12', to:'q15', label:'نعمت', color:'#2a6f97', dashes:true},
@@ -385,7 +549,6 @@
     {from:'q17', to:'q19', label:'خشم خدا', color:'#2a6f97', dashes:true},
     {from:'q20', to:'q2', label:'تباهی اعمال', color:'#2a6f97', dashes:true},
 
-    // حدیث ↔ حدیث (سبز)
     {from:'h1', to:'h3', label:'هواهای نفسانی', color:'#0f6e5c', dashes:true},
     {from:'h1', to:'h3', label:'تباهی اعمال', color:'#0f6e5c', dashes:true},
     {from:'h1', to:'h3', label:'خودمحوری', color:'#0f6e5c', dashes:true},
@@ -393,51 +556,122 @@
     {from:'h2', to:'h3', label:'معامله', color:'#0f6e5c', dashes:true}
   ]);
 
-  const container = document.getElementById('network');
-  const data = { nodes, edges };
-  const options = {
-    nodes: {
-      shape: 'dot',
-      size: 22,
-      font: {
-        size: 14,
-        face: 'Vazirmatn',
-        color: '#1f2933',
-        strokeWidth: 3,
-        strokeColor: '#ffffff'
-      },
-      borderWidth: 2
-    },
-    edges: {
-      color: { color: '#6b4c9a', highlight: '#0f6e5c' },
-      width: 1.5,
-      font: {
-        size: 10,
-        face: 'Vazirmatn',
-        color: '#1f2933',
-        strokeWidth: 3,
-        strokeColor: '#ffffff',
-        align: 'middle'
-      },
-      smooth: { type: 'continuous' }
-    },
-    groups: {
-      quran: {
-        color: { background: '#2a6f97', border: '#1d4f6b' }
-      },
-      hadith: {
-        color: { background: '#0f6e5c', border: '#0a4d40' }
-      }
-    },
-    physics: {
-      enabled: true,
-      stabilization: { iterations: 200 },
-      barnesHut: { gravitationalConstant: -8000, springLength: 180 }
-    },
-    interaction: { hover: true, tooltipDelay: 200 }
-  };
+  new vis.Network(document.getElementById('network1'), {nodes:nodes1, edges:edges1}, {
+    nodes: { shape:'dot', size:22, font:{ size:14, face:'Vazirmatn', color:'#1f2933', strokeWidth:3, strokeColor:'#ffffff' }, borderWidth:2 },
+    edges: { width:1.5, font:{ size:10, face:'Vazirmatn', color:'#1f2933', strokeWidth:3, strokeColor:'#ffffff', align:'middle' }, smooth:{ type:'continuous' } },
+    groups: { quran:{ color:{ background:'#2a6f97', border:'#1d4f6b' } }, hadith:{ color:{ background:'#0f6e5c', border:'#0a4d40' } } },
+    physics: { enabled:true, stabilization:{ iterations:200 }, barnesHut:{ gravitationalConstant:-8000, springLength:180 } },
+    interaction: { hover:true, tooltipDelay:200 }
+  });
 
-  new vis.Network(container, data, options);
+  // ================= گراف سه قطبی (Vis.js) =================
+  const nodes2 = new vis.DataSet([
+    // موضوعات (بنفش)
+    {id:'t1', label:'خودپسندی', group:'topic'},
+    {id:'t2', label:'منّت', group:'topic'},
+    {id:'t3', label:'ولایت', group:'topic'},
+    {id:'t4', label:'نعمت', group:'topic'},
+    {id:'t5', label:'رضای مردم', group:'topic'},
+    {id:'t6', label:'خشم خدا', group:'topic'},
+    {id:'t7', label:'معامله', group:'topic'},
+    {id:'t8', label:'رستگاری', group:'topic'},
+    {id:'t9', label:'هواهای نفسانی', group:'topic'},
+    {id:'t10', label:'تباهی اعمال', group:'topic'},
+
+    // قرآن (آبی)
+    {id:'q1', label:'فاطر ۸', group:'quran'},
+    {id:'q2', label:'کهف ۱۰۴', group:'quran'},
+    {id:'q3', label:'توبه ۲۵', group:'quran'},
+    {id:'q4', label:'نجم ۳۲', group:'quran'},
+    {id:'q5', label:'نساء ۴۹', group:'quran'},
+    {id:'q6', label:'حجرات ۱۷', group:'quran'},
+    {id:'q7', label:'آل‌عمران ۱۶۴', group:'quran'},
+    {id:'q8', label:'نساء ۵۹', group:'quran'},
+    {id:'q9', label:'مائده ۵۵', group:'quran'},
+    {id:'q10', label:'شوری ۲۳', group:'quran'},
+    {id:'q11', label:'احزاب ۳۳', group:'quran'},
+    {id:'q12', label:'ابراهیم ۲۸', group:'quran'},
+    {id:'q13', label:'ابراهیم ۷', group:'quran'},
+    {id:'q14', label:'مائده ۳', group:'quran'},
+    {id:'q15', label:'تکاثر ۸', group:'quran'},
+    {id:'q16', label:'نحل ۱۸', group:'quran'},
+    {id:'q17', label:'آل‌عمران ۲۸', group:'quran'},
+    {id:'q18', label:'مائده ۵۱', group:'quran'},
+    {id:'q19', label:'توبه ۲۴', group:'quran'},
+    {id:'q20', label:'محمد ۲۸', group:'quran'},
+    {id:'q21', label:'بقره ۲۰۷', group:'quran'},
+    {id:'q22', label:'انعام ۱۱۹', group:'quran'},
+
+    // حدیث (سبز)
+    {id:'h1', label:'حدیث ۱', group:'hadith'},
+    {id:'h2', label:'حدیث ۲', group:'hadith'},
+    {id:'h3', label:'حدیث ۳', group:'hadith'}
+  ]);
+
+  const edges2 = new vis.DataSet([
+    // قرآن ↔ موضوع (برچسب = نوع ارتباط از جدول ۱)
+    {from:'q1', to:'t1', label:'توصیف وضعیت', color:'#2a6f97'},
+    {from:'q2', to:'t1', label:'پیامد', color:'#2a6f97'},
+    {from:'q3', to:'t1', label:'نمونه تاریخی', color:'#2a6f97'},
+    {from:'q4', to:'t1', label:'نهی', color:'#2a6f97'},
+    {from:'q5', to:'t1', label:'نکوهش', color:'#2a6f97'},
+    {from:'q6', to:'t2', label:'هدایت به ایمان', color:'#2a6f97'},
+    {from:'q7', to:'t2', label:'بعثت + تزکیه', color:'#2a6f97'},
+    {from:'q8', to:'t3', label:'تکلیف', color:'#2a6f97'},
+    {from:'q9', to:'t3', label:'مبنای وجودی', color:'#2a6f97'},
+    {from:'q10', to:'t3', label:'اجر رسالت', color:'#2a6f97'},
+    {from:'q11', to:'t3', label:'مبنای عصمت', color:'#2a6f97'},
+    {from:'q12', to:'t4', label:'هشدار معکوس', color:'#2a6f97'},
+    {from:'q13', to:'t4', label:'مسیر ایجابی', color:'#2a6f97'},
+    {from:'q14', to:'t4', label:'تعریف ایجابی', color:'#2a6f97'},
+    {from:'q15', to:'t4', label:'مسئولیت', color:'#2a6f97'},
+    {from:'q16', to:'t4', label:'گستره', color:'#2a6f97'},
+    {from:'q17', to:'t5', label:'رضای مردم', color:'#2a6f97'},
+    {from:'q18', to:'t5', label:'رضای مردم', color:'#2a6f97'},
+    {from:'q19', to:'t5', label:'رضای مردم', color:'#2a6f97'},
+    {from:'q17', to:'t6', label:'خشم خدا', color:'#2a6f97'},
+    {from:'q20', to:'t6', label:'خشم خدا', color:'#2a6f97'},
+    {from:'q19', to:'t6', label:'خشم خدا', color:'#2a6f97'},
+    {from:'q21', to:'t7', label:'معامله', color:'#2a6f97'},
+    {from:'q19', to:'t7', label:'معامله', color:'#2a6f97'},
+    {from:'q20', to:'t7', label:'معامله', color:'#2a6f97'},
+    {from:'q20', to:'t8', label:'رستگاری', color:'#2a6f97'},
+    {from:'q2', to:'t8', label:'رستگاری', color:'#2a6f97'},
+    {from:'q22', to:'t9', label:'هواهای نفسانی', color:'#2a6f97'},
+    {from:'q20', to:'t10', label:'تباهی اعمال', color:'#2a6f97'},
+    {from:'q2', to:'t10', label:'تباهی اعمال', color:'#2a6f97'},
+
+    // حدیث ↔ موضوع (برچسب = نوع ارتباط از جدول ۳)
+    {from:'h1', to:'t1', label:'خودپسندی', color:'#0f6e5c'},
+    {from:'h1', to:'t8', label:'رستگاری', color:'#0f6e5c'},
+    {from:'h1', to:'t9', label:'هواهای نفسانی', color:'#0f6e5c'},
+    {from:'h1', to:'t10', label:'تباهی اعمال', color:'#0f6e5c'},
+    {from:'h1', to:'t7', label:'معامله', color:'#0f6e5c'},
+
+    {from:'h2', to:'t2', label:'منّت', color:'#0f6e5c'},
+    {from:'h2', to:'t3', label:'ولایت', color:'#0f6e5c'},
+    {from:'h2', to:'t4', label:'نعمت', color:'#0f6e5c'},
+    {from:'h2', to:'t7', label:'معامله', color:'#0f6e5c'},
+
+    {from:'h3', to:'t5', label:'رضای مردم', color:'#0f6e5c'},
+    {from:'h3', to:'t6', label:'خشم خدا', color:'#0f6e5c'},
+    {from:'h3', to:'t7', label:'معامله', color:'#0f6e5c'},
+    {from:'h3', to:'t8', label:'رستگاری', color:'#0f6e5c'},
+    {from:'h3', to:'t9', label:'هواهای نفسانی', color:'#0f6e5c'},
+    {from:'h3', to:'t10', label:'تباهی اعمال', color:'#0f6e5c'}
+  ]);
+
+  new vis.Network(document.getElementById('network2'), {nodes:nodes2, edges:edges2}, {
+    nodes: { shape:'dot', size:20, font:{ size:13, face:'Vazirmatn', color:'#1f2933', strokeWidth:3, strokeColor:'#ffffff' }, borderWidth:2 },
+    edges: { width:1.5, font:{ size:9, face:'Vazirmatn', color:'#1f2933', strokeWidth:3, strokeColor:'#ffffff', align:'middle' }, smooth:{ type:'continuous' } },
+    groups: {
+      topic:{ color:{ background:'#6b4c9a', border:'#4a3270' } },
+      quran:{ color:{ background:'#2a6f97', border:'#1d4f6b' } },
+      hadith:{ color:{ background:'#0f6e5c', border:'#0a4d40' } }
+    },
+    physics: { enabled:true, stabilization:{ iterations:200 }, barnesHut:{ gravitationalConstant:-8000, springLength:180 } },
+    interaction: { hover:true, tooltipDelay:200 }
+  });
 </script>
 </body>
 </html>
