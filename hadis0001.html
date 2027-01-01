@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>هر که از کردار خود خوشش آید، خردش آسیب بیند — امام علی (ع) | فقه الحدیث</title>
+<title>مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ — امام علی (ع) | فقه الحدیث</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
 
@@ -47,8 +47,9 @@
   }
   .hero h1{
     margin:0 0 8px;
-    font-size: 1.55rem;
+    font-size: 1.4rem;
     font-weight: 700;
+    line-height: 1.8;
   }
   .hero .sub{
     font-size: .95rem;
@@ -95,6 +96,7 @@
     font-size: 1.12rem;
     font-weight: 600;
     margin-bottom: 8px;
+    color: #14241f;
   }
   .hadith-box .fa{
     color: var(--muted);
@@ -148,7 +150,7 @@
   table{
     width:100%;
     border-collapse: collapse;
-    font-size: .9rem;
+    font-size: .88rem;
   }
   thead th{
     background: var(--accent);
@@ -174,12 +176,44 @@
   .conclusion h2{ color: var(--gold); }
   .conclusion h2 .num{ background:#f3e6c6; color: var(--gold); }
 
+  .refs{
+    background: #fafbfc;
+    border: 1px solid var(--border);
+  }
+  .refs h2{ color: var(--muted); }
+  .refs h2 .num{ background:#eef1f4; color: var(--muted); }
+  .refs ul{ margin: 0; padding-right: 18px; }
+  .refs li{ margin-bottom: 4px; font-size:.88rem; color: var(--muted); }
+
   .note{
     margin-top: 14px;
     font-size: .82rem;
     color: var(--muted);
     border-top: 1px dashed var(--border);
     padding-top: 10px;
+  }
+
+  .pdf-btn-wrap{
+    text-align: center;
+    margin: 26px 0 8px;
+  }
+  .pdf-btn{
+    display: inline-block;
+    background: linear-gradient(135deg, #0f6e5c, #14806b);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 38px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15,110,92,.30);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .pdf-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(15,110,92,.38);
   }
 
   .footer{
@@ -195,6 +229,7 @@
     .card{ break-inside: avoid; }
     .hero{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     table{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf-btn-wrap{ display: none; }
   }
 </style>
 </head>
@@ -203,19 +238,21 @@
 
   <div class="hero">
     <div class="kicker">فقه الحدیث • عرضه حدیث بر قرآن</div>
-    <h1>هر که از کردار خود خوشش آید، خردش آسیب بیند</h1>
+    <h1>مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ</h1>
     <div class="sub">امام علی علیه‌السلام — غرر الحکم، ح ۸۳۸۰</div>
   </div>
 
+  <!-- 1 -->
   <div class="card">
     <h2><span class="num">۱</span> حدیث</h2>
     <div class="hadith-box">
-      <div class="ar">هرکه از کردار خود خوشش آید، خردش آسیب بیند.</div>
-      <div class="fa">امام علی علیه‌السلام</div>
+      <div class="ar">مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ</div>
+      <div class="fa">هر که از کردار خود خوشش آید، خردش آسیب بیند.</div>
       <span class="src">غرر الحکم، ح ۸۳۸۰</span>
     </div>
   </div>
 
+  <!-- 2 -->
   <div class="card">
     <h2><span class="num">۲</span> آیات مرتبط</h2>
 
@@ -255,11 +292,13 @@
     </div>
   </div>
 
+  <!-- 3 -->
   <div class="card prose">
     <h2><span class="num">۳</span> خلاصه موضوع</h2>
-    <p>حدیث امام علی (ع) بیانگر این منطق است: <strong>خودپسندی و رضایت از کردار خویش، مانع تفکر عقلانی می‌شود و در نتیجه عقل آسیب می‌بیند.</strong> قرآن کریم این مضمون را در سه لایه بازتاب داده است: (الف) کردار زشت انسان در نظرش آراسته می‌شود و آن را نیکو می‌پندارد (فاطر ۸؛ کهف ۱۰۴)؛ (ب) نهی از خودستایی و خود را پاک شمردن (نجم ۳۲؛ نساء ۴۹)؛ (ج) نمونه تاریخی خودپسندی که به شکست و بی‌اثری انجامید (توبه ۲۵).</p>
+    <p>حدیث امام علی (ع) <span style="color:var(--gold)">[غرر الحکم، ح ۸۳۸۰]</span> بیانگر این منطق است: <strong>خودپسندی و رضایت از کردار خویش، مانع تفکر عقلانی می‌شود و در نتیجه عقل آسیب می‌بیند.</strong> قرآن کریم این مضمون را در سه لایه بازتاب داده است: (الف) کردار زشت انسان در نظرش آراسته می‌شود و آن را نیکو می‌پندارد (فاطر ۸؛ کهف ۱۰۴)؛ (ب) نهی از خودستایی و خود را پاک شمردن (نجم ۳۲؛ نساء ۴۹)؛ (ج) نمونه تاریخی خودپسندی که به شکست و بی‌اثری انجامید (توبه ۲۵).</p>
   </div>
 
+  <!-- 4 -->
   <div class="card prose">
     <h2><span class="num">۴</span> تفصیل و تبیین دلایل ارتباط</h2>
     <p><strong>فاطر ۸:</strong> این آیه دقیقاً وضعیت روانی «خوش آمدن از کردار خویش» را توصیف می‌کند: «کردار زشتش برای او آراسته شده و آن را نیکو می‌بیند». این همان نقطه‌ای است که عقل آسیب می‌بیند—تمییز میان نیک و بد از دست می‌رود. در آثار اخلاقی اسلامی (مانند شرح اربعین امام خمینی) این آیه مبنای قرآنی «عُجب» ذکر شده است.</p>
@@ -270,6 +309,7 @@
     <div class="note">یادداشت روش‌شناختی: تطبیق این آیات بر حدیث، از نوع «استنتاج و بسط معنایی» است نه «نقل کلمه‌به‌کلمه».</div>
   </div>
 
+  <!-- 5 -->
   <div class="card">
     <h2><span class="num">۵</span> جدول تطبیق</h2>
     <table>
@@ -310,9 +350,24 @@
     </table>
   </div>
 
+  <!-- 6 -->
   <div class="card conclusion prose">
     <h2><span class="num">۶</span> جمع‌بندی</h2>
-    <p>کلام امام علی (ع) «هر که از کردار خود خوشش آید، خردش آسیب بیند» <strong>استنتاج و بسط</strong> آیات قرآنی است، نه نقل کلمه‌به‌کلمه. دقیق‌ترین مبانی قرآنی آن دو آیه فاطر ۸ و کهف ۱۰۴ هستند. آیات توبه ۲۵، نجم ۳۲ و نساء ۴۹ لایه‌های تکمیلی را می‌افزایند. این تطبیق، مصداق «عرضه حدیث بر قرآن» در چارچوب «فقه الحدیث» است.</p>
+    <p>کلام امام علی (ع) «مَن أُعجِبَ بِفِعلِهِ أُصیبَ بِعَقلِهِ» <span style="color:var(--gold)">[غرر الحکم، ح ۸۳۸۰]</span> <strong>استنتاج و بسط</strong> آیات قرآنی است، نه نقل کلمه‌به‌کلمه. دقیق‌ترین مبانی قرآنی آن دو آیه فاطر ۸ و کهف ۱۰۴ هستند که وضعیت «خودپسندی از کردار خویش» و پیامد آن (زوال تمییز عقلانی) را به‌روشنی تصویر می‌کنند. آیات توبه ۲۵، نجم ۳۲ و نساء ۴۹ لایه‌های تکمیلی را می‌افزایند. این تطبیق، مصداق «عرضه حدیث بر قرآن» در چارچوب «فقه الحدیث» است.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="card refs">
+    <h2><span class="num">۷</span> مراجع</h2>
+    <ul>
+      <li><strong>حدیث:</strong> غرر الحکم، ح ۸۳۸۰؛ شرح خوانساری بر غرر الحکم، ج ۵، ص ۲۸۳؛ تصنیف غرر الحکم، ص ۳۷۰</li>
+      <li><strong>آیات:</strong> فاطر (۳۵) ۸؛ کهف (۱۸) ۱۰۴؛ توبه (۹) ۲۵؛ نجم (۵۳) ۳۲؛ نساء (۴) ۴۹</li>
+      <li><strong>تفاسیر و منابع روایی:</strong> تفسیر المیزان؛ تفسیر نورالثقلین؛ تفسیر البرهان (ذیل آیات مذکور)</li>
+    </ul>
+  </div>
+
+  <div class="pdf-btn-wrap">
+    <button class="pdf-btn" onclick="window.print()">دانلود PDF</button>
   </div>
 
   <div class="footer">قالب دوم • فقه الحدیث • آماده پرینت / PDF</div>
